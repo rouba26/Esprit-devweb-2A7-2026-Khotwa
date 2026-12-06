@@ -4,7 +4,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../models/UserModel.php';
-
+require_once __DIR__ . '/../config/helpers_community.php';
+require_once __DIR__ . '/CampaignController.php';
+require_once __DIR__ . '/EventController.php';
  
 class UserController
 {
@@ -79,7 +81,7 @@ class UserController
         return $_SESSION['csrf_token'];
     }
 
-    private static function checkCsrf(): bool
+    public static function checkCsrf(): bool
     {
         $t = $_POST['csrf_token'] ?? '';
         return is_string($t) && !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $t);

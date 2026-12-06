@@ -16,7 +16,12 @@ $active = fn(string $p): string => $currentPage === $p ? 'active' : '';
         <a class="nav-link soon" href="#" title="Bientôt">Autoévaluation</a>
         <a class="nav-link soon" href="#" title="Bientôt">Professionnels</a>
         <a class="nav-link soon" href="#" title="Bientôt">Mon parcours</a>
-        <a class="nav-link soon" href="#" title="Bientôt">Communauté</a>
+        <?php if ($role === 'professional'): ?>
+          <a class="nav-link <?= $active('campaigns') ?>" href="index.php?action=manage_campaigns">Campagnes</a>
+          <a class="nav-link <?= $active('events') ?>" href="index.php?action=organized">Mes événements</a>
+        <?php else: ?>
+          <a class="nav-link soon" href="#" title="Bientôt">Communauté</a>
+        <?php endif; ?>
       <?php elseif (!$logged): ?>
         <a class="nav-link soon" href="#" title="Bientôt">Professionnels</a>
         <a class="nav-link soon" href="#" title="Bientôt">Academy</a>

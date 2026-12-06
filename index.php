@@ -29,10 +29,14 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/config/helpers.php';
 require_once __DIR__ . '/controllers/UserController.php';
+require_once __DIR__ . '/controllers/CampaignController.php';
+require_once __DIR__ . '/controllers/EventController.php';
  
  
 
 $user = new UserController();
+$campaign = new CampaignController();
+$event    = new EventController();
 
  
 $action = is_string($_GET['action'] ?? null) ? $_GET['action'] : 'home';
@@ -42,6 +46,7 @@ switch ($action) {
     case 'info':
         $infoPage = $_GET['page'] ?? '';
         if (!is_string($infoPage) || !in_array($infoPage, ['explore','emotional-support','contact','recovery-journey','community','about','smart-orientation','privacy','prevention','medical-network'], true)) { $user->notFound(); break; }
+        if ($infoPage === 'community') { redirect('campaigns'); }
         require __DIR__ . '/views/frontoffice/info.php'; break;
     case 'home':            $user->landing();          break;
     case 'register':        $user->register();         break;
@@ -70,7 +75,34 @@ switch ($action) {
     case 'admin_logs':          $user->adminLogs();        break;
     case 'admin_export':        $user->adminExport();      break;
 
-     
+    case 'campaigns':               $campaign->index();            break;
+    case 'campaign':                $campaign->show();             break;
+    case 'manage_campaigns':        $campaign->manage();            break;
+    case 'campaign_create':         $campaign->create();            break;
+    case 'campaign_edit':           $campaign->edit();              break;
+    case 'events':                  $event->index();               break;
+    case 'event':                   $event->show();                break;
+    case 'calendar':                $event->calendar();            break;
+    case 'event_login':             $event->loginRedirect();       break;
+    case 'event_register':          $event->register();            break;
+    case 'event_unregister':        $event->unregister();          break;
+    case 'my_events':               $event->mine();                break;
+    case 'organized':               $event->organized();           break;
+    case 'event_create':            $event->create();              break;
+    case 'event_edit':              $event->edit();                break;
+    case 'event_cancel':            $event->cancel();              break;
+    case 'event_registrants':       $event->registrants();         break;
+    case 'event_export':            $event->export();              break;
+    case 'admin_campaigns':         $campaign->adminList();        break;
+    case 'admin_campaign_create':   $campaign->adminCreate();      break;
+    case 'admin_campaign_edit':     $campaign->adminEdit();        break;
+    case 'admin_campaign_delete':   $campaign->adminDelete();      break;
+    case 'admin_events':            $event->adminList();           break;
+    case 'admin_event_create':      $event->adminCreate();         break;
+    case 'admin_event_edit':        $event->adminEdit();           break;
+    case 'admin_event_delete':      $event->adminDelete();         break;
+    case 'admin_event_registrants': $event->adminRegistrants();    break;
+    case 'admin_community_stats':   $event->adminStats();          break;
 
     default:                $user->notFound();
 }

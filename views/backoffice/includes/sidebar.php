@@ -18,7 +18,9 @@ $on = fn(string $p): string => $currentPage === $p ? 'active' : '';
       <a class="soon" href="#">M3 · Recovery Journey</a>
       <a class="soon" href="#">M4 · Emotional Support</a>
       <a class="soon" href="#">M5 · Prevention &amp; Edu</a>
-      <a class="soon" href="#">M6 · Awareness</a>
+      <div class="nav-title">M6 · Awareness</div>
+      <a class="<?= $on('campaigns') ?>" href="index.php?action=admin_campaigns">Campagnes</a>
+      <a class="<?= $on('events') ?>" href="index.php?action=admin_events">Événements</a>
       <div class="nav-title">Navigation</div>
       <a href="index.php?action=home">↗ Voir le site</a>
     </nav>

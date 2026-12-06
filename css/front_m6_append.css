@@ -1,0 +1,17 @@
+
+/* ===== M6 · Awareness & Community : A COLLER A LA FIN DE css/front.css ===== */
+input[type=date],input[type=number]{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:inherit}
+.ev-card{display:flex;flex-direction:column;gap:4px}.ev-card h3{margin:6px 0 2px}.ev-card p{margin:0}
+.badge.ev-ouvert{background:#e5f3ea;color:#2e7d4f}.badge.ev-complet{background:#fbf1e3;color:#8a5a1f}
+.badge.ev-annule{background:#fbe9e7;color:#b3392f}.badge.ev-passe{background:#ececec;color:#555}
+.badge.cp-planifiee{background:#e3eefb;color:#1f5a9a}.badge.cp-en_cours{background:#e5f3ea;color:#2e7d4f}.badge.cp-terminee{background:#ececec;color:#555}
+.filters-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.filters-bar select,.filters-bar input{width:auto}
+.campaign-img{width:100%;max-height:220px;object-fit:cover;border-radius:var(--r);margin-bottom:12px}
+.meter{height:8px;background:var(--beige);border-radius:4px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--green)}
+.pager{display:flex;justify-content:center;gap:18px;margin-top:20px}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed}.cal th{padding:8px;font-size:.8rem;color:#6b7a75}
+.cal td{height:92px;vertical-align:top;border:1px solid var(--line);padding:4px;font-size:.78rem;background:#fff}
+.cal td.off{background:var(--paper)}.cal td.today{box-shadow:inset 0 0 0 2px var(--gold)}.cal .d{font-weight:700}
+.cal a{display:block;background:var(--sage);border-radius:6px;padding:1px 5px;margin-top:3px;text-decoration:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:780px){.cal td{height:64px;font-size:.68rem}}
