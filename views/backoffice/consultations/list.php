@@ -1,0 +1,7 @@
+<?php $pageTitle='Gestion des consultations'; $currentPage='medical'; ?>
+<!DOCTYPE html><html lang="fr"><head><?php require BACK_INC.'head.php'; ?></head><body>
+<?php require BACK_INC.'sidebar.php'; ?>
+<main class="page"><div class="card panel"><h1>Gestion des consultations</h1><p>CRUD administratif des comptes rendus associés aux rendez-vous terminés.</p><a class="btn btn-primary" href="index.php?action=admin_consultation_new">Nouvelle consultation</a>
+<?php if(!$consultations): ?><p>Aucune consultation enregistrée.</p><?php else: ?><div class="table-responsive"><table><thead><tr><th>Patient</th><th>Professionnel</th><th>Rendez-vous</th><th>Date consultation</th><th>Actions</th></tr></thead><tbody>
+<?php foreach($consultations as $c): ?><tr><td><?= e($c['patient_name']) ?></td><td><?= e($c['professional_name']) ?></td><td><?= e($c['date_rdv'].' '.$c['heure']) ?></td><td><?= e($c['date_consultation']) ?></td><td><a class="btn btn-ghost" href="index.php?action=admin_consultation_edit&id=<?= (int)$c['id'] ?>">Modifier</a><form method="post" action="index.php?action=admin_consultation_delete" style="display:inline" onsubmit="return confirm('Supprimer ce compte rendu ?')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$c['id'] ?>"><button class="btn btn-danger">Supprimer</button></form></td></tr><?php endforeach; ?>
+</tbody></table></div><?php endif; ?></div></main></body></html>

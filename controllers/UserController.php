@@ -79,7 +79,7 @@ class UserController
         return $_SESSION['csrf_token'];
     }
 
-    private static function checkCsrf(): bool
+    public static function checkCsrf(): bool
     {
         $t = $_POST['csrf_token'] ?? '';
         return is_string($t) && !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $t);
@@ -457,7 +457,32 @@ class UserController
         self::requireAuth();
         if ($_SESSION['role'] === 'admin') { redirect('admin'); }
         $user = $this->findById($this->me());
-        $this->render('frontoffice/user/dashboard', ['user' => $user, 'history' => $this->lastLogins($this->me(), 3)]);
+        $workspace = null;
+        if ($user->isPro()) {
+            $stmt = $this->db->prepare("SELECT date_rdv, heure, mode, statut FROM appointments WHERE professional_id = :id ORDER BY date_rdv, heure");
+            $stmt->execute(['id' => $this->me()]);
+            $workspace = ['pending' => 0, 'today' => 0, 'completed' => 0, 'next' => []];
+            $now = date('Y-m-d H:i:s');
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $rdv) {
+                if ($rdv['statut'] === 'en_attente') $workspace['pending']++;
+                if ($rdv['statut'] === 'termine') $workspace['completed']++;
+                if ($rdv['statut'] === 'confirme') {
+                    if ($rdv['date_rdv'] === date('Y-m-d')) $workspace['today']++;
+                    if ($rdv['date_rdv'] . ' ' . $rdv['heure'] >= $now && count($workspace['next']) < 4) $workspace['next'][] = $rdv;
+                }
+            }
+        }
+        if (!$user->isPro()) {
+            $stmt = $this->db->prepare("SELECT date_rdv, heure, mode, statut FROM appointments WHERE user_id = :id ORDER BY date_rdv, heure");
+            $stmt->execute(['id' => $this->me()]);
+            $workspace = ['pending' => 0, 'completed' => 0, 'next' => []];
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $rdv) {
+                if ($rdv['statut'] === 'en_attente') $workspace['pending']++;
+                if ($rdv['statut'] === 'termine') $workspace['completed']++;
+                if ($rdv['statut'] === 'confirme' && $rdv['date_rdv'].' '.$rdv['heure'] >= date('Y-m-d H:i:s') && count($workspace['next']) < 3) $workspace['next'][] = $rdv;
+            }
+        }
+        $this->render('frontoffice/user/dashboard', ['user' => $user, 'history' => $this->lastLogins($this->me(), 3), 'workspace' => $workspace]);
     }
 
     private function lastLogins(int $userId, int $n): array
@@ -497,6 +522,7 @@ class UserController
         if ($u->isPro()) { $err = array_merge($err, $this->checkPro($_POST, true)); }
         if (!$err && ($msg = $this->takenMessage($email, $username, $u->getId()))) { $err[] = $msg; }
 
+        $oldPhoto = $u->getPhoto();
         $newPhoto = null;
         if (!$err) {
             [$newPhoto, $photoErr] = $this->handlePhoto($_FILES['photo'] ?? [], $u->getPhoto());
@@ -510,10 +536,13 @@ class UserController
         if ($newPhoto !== null) {
             $u->setPhoto($newPhoto);
         } elseif (!empty($_POST['remove_photo'])) {
-            $this->deletePhotoFile($u->getPhoto());
             $u->setPhoto(null);
         }
-        $this->updateUser($u);       
+        try { $this->updateUser($u); } catch (Throwable $ex) {
+            if ($newPhoto !== null) $this->deletePhotoFile($newPhoto);
+            return ['Impossible de mettre à jour le profil.'];
+        }
+        if ($oldPhoto !== $u->getPhoto()) $this->deletePhotoFile($oldPhoto);
         $_SESSION['username'] = $username;
         $this->log($u->getId(), 'profile_update');
         return [];
@@ -530,7 +559,6 @@ class UserController
         if (!$ext || !@getimagesize($file['tmp_name'])) { return [null, 'Photo invalide (JPG, PNG ou WEBP uniquement).']; }
         $name = bin2hex(random_bytes(16)) . '.' . $ext;                          
         if (!move_uploaded_file($file['tmp_name'], __DIR__ . '/../img/uploads/' . $name)) { return [null, "Impossible d'enregistrer la photo."]; }
-        $this->deletePhotoFile($old);
         return [$name, null];
     }
 

@@ -14,7 +14,9 @@ $on = fn(string $p): string => $currentPage === $p ? 'active' : '';
       <a class="<?= $on('logs') ?>" href="index.php?action=admin_logs">☰ Journal d'activité</a>
       <div class="nav-title">Modules à venir</div>
       <a class="soon" href="#">M1 · Smart Orientation</a>
-      <a class="soon" href="#">M2 · Medical Network</a>
+      <a class="<?= $on('medical') ?>" href="index.php?action=admin_appointments">M2 · Rendez-vous</a>
+      <a href="index.php?action=admin_consultations">M2 · Consultations</a>
+      <a href="index.php?action=admin_medical_stats">M2 · Statistiques</a>
       <a class="soon" href="#">M3 · Recovery Journey</a>
       <a class="soon" href="#">M4 · Emotional Support</a>
       <a class="soon" href="#">M5 · Prevention &amp; Edu</a>
