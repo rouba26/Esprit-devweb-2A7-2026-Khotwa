@@ -1,9 +1,9 @@
 <?php $pageTitle = 'Mon espace'; $currentPage = 'dashboard'; ?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><?php require_once FRONT_INC . 'head.php'; ?></head>
+<head><?php include_once FRONT_INC . 'head.php'; ?></head>
 <body id="top" class="">
-<?php require_once FRONT_INC . 'spinner.php'; require_once FRONT_INC . 'navbar.php'; ?>
+<?php include_once FRONT_INC . 'spinner.php'; include_once FRONT_INC . 'navbar.php'; ?>
 <main class="page">
   <?php render_flashes(); ?>
   <div class="welcome">
@@ -22,7 +22,7 @@
     </div>
   <?php else: ?>
     <div class="grid-3">
-      <div class="card soon-card"><h3>Autoévaluation</h3><p>Fais le point sur ta situation (M1, bientôt).</p></div>
+      <a class="card link" href="index.php?action=so_space"><h3>Smart Orientation</h3><p>Autoévaluation adaptative, résultat détaillé, tendances, recommandations et évolution.</p></a>
       <div class="card soon-card"><h3>Trouver un professionnel</h3><p>Annuaire et rendez-vous (M2, bientôt).</p></div>
       <div class="card soon-card"><h3>Mon parcours</h3><p>Objectifs et progression (M3, bientôt).</p></div>
     </div>
@@ -36,6 +36,6 @@
     <p class="hint">Tu ne reconnais pas une connexion ? <a href="index.php?action=profile_edit">Change ton mot de passe</a>.</p>
   </section>
 </main>
-<?php require_once FRONT_INC . 'footer.php'; require_once FRONT_INC . 'scripts.php'; ?>
+<?php include_once FRONT_INC . 'footer.php'; include_once FRONT_INC . 'scripts.php'; ?>
 </body>
 </html>

@@ -26,9 +26,8 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'");
 
  
-require_once __DIR__ . '/config/config.php';
-require_once __DIR__ . '/config/helpers.php';
-require_once __DIR__ . '/controllers/UserController.php';
+include_once __DIR__ . '/config/config.php';
+include_once __DIR__ . '/config/helpers.php';
  
  
 
@@ -42,7 +41,7 @@ switch ($action) {
     case 'info':
         $infoPage = $_GET['page'] ?? '';
         if (!is_string($infoPage) || !in_array($infoPage, ['explore','emotional-support','contact','recovery-journey','community','about','smart-orientation','privacy','prevention','medical-network'], true)) { $user->notFound(); break; }
-        require __DIR__ . '/views/frontoffice/info.php'; break;
+        include __DIR__ . '/views/frontoffice/info.php'; break;
     case 'home':            $user->landing();          break;
     case 'register':        $user->register();         break;
     case 'login':           $user->login();            break;
@@ -70,7 +69,42 @@ switch ($action) {
     case 'admin_logs':          $user->adminLogs();        break;
     case 'admin_export':        $user->adminExport();      break;
 
-     
+
+    // ---------------- M1 · Smart Orientation (Front Office)
+    case 'so_intro':           (new AssessmentController())->intro();        break;
+    case 'so_start':           (new AssessmentController())->start();        break;
+    case 'so_quiz':            (new AssessmentController())->quiz();         break;
+    case 'so_answer':          (new AssessmentController())->answer();       break;
+    case 'so_back':            (new AssessmentController())->back();         break;
+    case 'so_cancel':          (new AssessmentController())->cancel();       break;
+    case 'so_finish':          (new AssessmentController())->finish();       break;
+    case 'so_result':          (new AssessmentController())->result();       break;
+    case 'so_result_last':     (new AssessmentController())->resultLast();   break;
+    case 'so_space':           (new AssessmentController())->overview();     break;
+    case 'so_compare':         (new AssessmentController())->compareView();  break;
+    case 'so_edit':            (new AssessmentController())->edit();         break;
+    case 'so_update':          (new AssessmentController())->update();       break;
+    case 'so_delete':          (new AssessmentController())->delete();       break;
+    case 'so_pdf':             (new AssessmentController())->pdf();          break;
+    case 'so_feedback':        (new AssessmentController())->feedback();     break;
+    case 'so_recos_refresh':   (new AssessmentController())->recosRefresh(); break;
+
+    // Onglets visibles mais temporairement désactivés (fonctionnalités hors périmètre M1) :
+    // aucun code métier derrière, accès direct par URL refusé.
+    case 'so_plan': case 'so_goals': case 'so_prevention':
+    case 'so_evolution': case 'so_recos': case 'so_notifications':
+        (new AssessmentController())->disabledTab(); break;
+
+    // ---------------- M1 · Smart Orientation (Back Office)
+    case 'admin_so':                 (new OrientationAdminController())->stats();         break;
+    case 'admin_so_questions':       (new QuestionController())->adminList();             break;
+    case 'admin_so_question_form':   (new QuestionController())->adminForm();             break;
+    case 'admin_so_question_toggle': (new QuestionController())->adminToggle();           break;
+    case 'admin_so_question_delete': (new QuestionController())->adminDelete();           break;
+    case 'admin_so_assessments':       (new OrientationAdminController())->assessments();      break;
+    case 'admin_so_assessment':        (new OrientationAdminController())->assessmentView();   break;
+    case 'admin_so_assessment_delete': (new OrientationAdminController())->assessmentDelete(); break;
+    case 'admin_so_settings':        (new OrientationAdminController())->settings();      break;
 
     default:                $user->notFound();
 }
