@@ -1,0 +1,27 @@
+/* M4 · Emotional & Social Support : classes préfixées sp- pour éviter les collisions avec front.css / back.css */
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:20px 0}
+.sp-card{background:#fff;border:1px solid #d9d2c3;border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sp-card h3{margin:0}.sp-card p{margin:0;flex:1}
+.sp-theme{display:inline-block;padding:2px 11px;border-radius:999px;font-size:.75rem;font-weight:700;background:#e3efe8;color:#173D36}
+.sp-theme-alcool{background:#f8e8d7}.sp-theme-drogues{background:#e6dcf6}.sp-theme-famille{background:#f6d9d1}.sp-theme-general{background:#dce9f5}.sp-theme-rechute{background:#f1d6e3}
+.sp-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.sp-post{background:#fff;border:1px solid #d9d2c3;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.sp-post.sp-pinned{border:2px solid #D79B69}
+.sp-post.sp-masked{opacity:.65;border-style:dashed}
+.sp-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem;color:#5a6b65;margin-bottom:6px}
+.sp-body{overflow-wrap:anywhere}
+.sp-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.sp-badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:#e9dcc8;color:#173D36}
+.sp-badge-pro{background:#173D36;color:#fff}.sp-badge-anim{background:#D79B69;color:#2a1a0c}
+.sp-badge-warn{background:#fbefd9;color:#9a6a1f}.sp-badge-off{background:#fbe0dd;color:#b3392f}
+.sp-replies{margin:-4px 0 14px 28px;border-left:3px dotted #D79B69;padding-left:14px}
+.sp-replies .sp-post{background:#fcfbf7}
+.sp-reply-box{margin-top:8px}.sp-reply-box summary{cursor:pointer;font-weight:600;font-size:.88rem;color:#173D36}
+.sp-reply-box textarea{margin-top:8px}
+.sp-seal{border-left:6px solid #D79B69}
+.sp-path{width:100%;height:auto;max-width:640px;display:block;margin:8px 0 16px}
+.sp-step-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.sp-step-row input[type=checkbox]{width:auto}
+.sp-hbar{height:10px;border-radius:5px;background:#173D36;min-width:3px}
+.sp-excerpt{max-width:380px;white-space:normal;overflow-wrap:anywhere}
+.sp-pager{display:flex;justify-content:center;gap:18px;margin:16px 0;color:#5a6b65}

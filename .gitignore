@@ -1,0 +1,8 @@
+storage/*.log
+img/uploads/*
+!img/uploads/.gitkeep
+!img/uploads/.htaccess
+.vscode/
+*.zip
+__pycache__/
+*.pyc

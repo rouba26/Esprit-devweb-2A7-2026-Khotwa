@@ -1,0 +1,38 @@
+/* M5 · Prevention & Education (Academy, leçons, quiz, mini-jeux)
+   Repris du front.css de M5 ; chargé uniquement sur les pages M5 (voir is_m5_page()). */
+/* M5 · Academy */
+.edu-filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:14px;align-items:end;margin:20px 0}
+.edu-filters label,.edu-form label{display:grid;gap:7px;font-weight:600}
+.edu-filters input,.edu-filters select,.edu-form input,.edu-form select,.edu-form textarea{width:100%;padding:11px 12px;border:1px solid #d5dedb;border-radius:9px;font:inherit;background:#fff}
+.edu-form{display:grid;gap:18px;max-width:850px;margin:20px 0}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.edu-card h2{margin:12px 0 8px}.edu-meta{display:flex;gap:10px;flex-wrap:wrap;color:#58736d;font-size:.85rem;text-transform:capitalize}
+.edu-cover{width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin:12px 0}
+.edu-article{max-width:900px;margin:24px auto;padding:clamp(18px,4vw,40px)}
+.edu-content{line-height:1.8;white-space:normal;margin:24px 0}
+.edu-form .quiz-question,.quiz-question{border:1px solid #dce5e1;border-radius:12px;padding:18px;margin:14px 0}
+.quiz-question legend{font-weight:700;padding:0 8px}
+.quiz-option{display:flex;align-items:center;gap:10px;padding:9px 0}
+.quiz-option input{width:auto}
+.option-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.inline-form{display:inline-block;margin:3px}.link-button{border:0;background:none;color:#9d2938;text-decoration:underline;cursor:pointer;font:inherit}
+.quiz-result{text-align:center;max-width:600px;margin:24px auto}.score{font-size:2.4rem;font-weight:800;color:#176b58}
+.correction{margin:14px 0}.text-success{color:#16734f}.text-error{color:#a52d3b}
+@media(max-width:760px){.edu-filters{grid-template-columns:1fr}.option-list{grid-template-columns:1fr}}
+/* Learning mini-games */
+.game-shell{max-width:850px;margin:2rem auto;padding:clamp(1rem,3vw,1.5rem)}
+.game-board{display:grid;gap:5px;margin:1rem auto;max-width:560px}
+.chess-board{grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1}
+.chess-square{border:0;display:grid;place-items:center;font-size:clamp(1.5rem,5vw,3.2rem);cursor:pointer;aspect-ratio:1}
+.chess-square.light{background:#f0d9b5}.chess-square.dark{background:#b58863}.chess-square.selected{outline:4px solid #2f80ed;outline-offset:-4px}.chess-square.target{box-shadow:inset 0 0 0 5px #58a66a}
+.memory-board{grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px}
+.memory-card{aspect-ratio:1;border:0;border-radius:12px;background:#285b83;color:white;font-size:2.2rem;cursor:pointer}
+.memory-card.revealed,.memory-card.matched{background:#e8f1f7;color:#172b3a}
+.connect-board{grid-template-columns:repeat(7,minmax(0,1fr));background:#1767ad;padding:10px;border-radius:12px;max-width:560px}
+.connect-column{display:grid;gap:5px}.connect-cell{aspect-ratio:1;border-radius:50%;border:0;background:#f4f7fb;cursor:pointer;min-width:0}.connect-cell.red{background:#e74c3c}.connect-cell.yellow{background:#f1c40f}
+.game-status{text-align:center;font-weight:700;margin:1rem}.game-actions{text-align:center}.game-actions button{margin:.25rem}
+/* Keep radio/checkbox controls compact in every form; text-field sizing must not stretch them. */
+input[type="radio"],input[type="checkbox"]{width:1.1rem!important;height:1.1rem;min-width:1.1rem;flex:0 0 1.1rem;padding:0!important;margin:0 .15rem 0 0;accent-color:var(--forest);vertical-align:middle;box-shadow:none!important;border-radius:50%;}
+input[type="radio"]:focus,input[type="checkbox"]:focus{outline:2px solid var(--sage);outline-offset:2px;box-shadow:none!important;}
+.quiz-option{display:flex!important;align-items:center;gap:10px;min-height:42px;cursor:pointer;}
+.quiz-option input[type="radio"]{display:inline-block!important;}

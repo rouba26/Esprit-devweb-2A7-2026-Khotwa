@@ -1,0 +1,12 @@
+<?php $pageTitle='Mini-jeux'; $currentPage='games'; ?>
+<!DOCTYPE html><html lang="fr"><head><?php require FRONT_INC.'head.php'; ?></head><body id="top">
+<?php require FRONT_INC.'spinner.php'; require FRONT_INC.'navbar.php'; ?>
+<main class="page games-page">
+<section class="games-intro"><p class="eyebrow">KHOTWA · APPRENDRE EN JOUANT</p><h1>À toi de jouer.</h1><p class="lead">Trois aventures interactives pour reconnaître la pression, prendre soin de soi et démêler les fausses informations. Tes choix font avancer l'histoire.</p><div class="games-progress"><span id="games-progress-label">0 / 3 jeux terminés</span><div class="progress-track"><i id="games-progress-bar"></i></div></div></section>
+<section class="game-tabs" aria-label="Choisir un jeu">
+<button class="game-tab active" data-game="escape"><span>01</span><b>Escape the Pressure</b><small>Échapper à la pression sociale</small></button>
+<button class="game-tab" data-game="life"><span>02</span><b>Life Simulator</b><small>Équilibre et choix quotidiens</small></button>
+<button class="game-tab" data-game="detective"><span>03</span><b>The Prevention Detective</b><small>Enquêter et vérifier les faits</small></button></section>
+<section class="game-shell"><div class="game-heading"><div><p class="eyebrow" id="game-kicker">MISSION · LE LIEU INCONNU</p><h2 id="game-title">Escape the Pressure</h2><p id="game-description">Explore les pièces, rassemble les indices et trouve une sortie.</p></div><span class="game-status" id="game-status">En cours</span></div><div id="game-content" class="game-content" aria-live="polite"></div><div class="game-feedback" id="game-feedback" role="status">Choisis une action pour commencer.</div><div class="game-actions"><button class="btn btn-ghost" id="game-reset" type="button">Recommencer ce jeu</button><button class="btn btn-primary" id="game-next" type="button" hidden>Continuer</button></div></section>
+<p class="games-note">Ces jeux sont des activités éducatives fictives. Ils ne remplacent pas un accompagnement professionnel. Si une situation te concerne, tu peux en parler à une personne de confiance.</p></main>
+<?php require FRONT_INC.'footer.php'; ?><script src="js/games.js"></script><script src="js/main.js"></script></body></html>
