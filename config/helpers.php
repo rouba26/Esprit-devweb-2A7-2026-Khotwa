@@ -1,46 +1,118 @@
 <?php
- 
+
+// Folders that contain the header, navbar, footer...
 define('FRONT_INC', dirname(__DIR__) . '/views/frontoffice/includes/');
-define('BACK_INC',  dirname(__DIR__) . '/views/backoffice/includes/');
+define('BACK_INC', dirname(__DIR__) . '/views/backoffice/includes/');
 
-function e($v): string { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
-
-function redirect(string $action, array $params = []): void
+// Protect a text before showing it in the page (against XSS)
+function e($value)
 {
-    header('Location: index.php?action=' . $action . ($params ? '&' . http_build_query($params) : ''));
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+// Go to another page and stop the script
+function redirect($action, $params = [])
+{
+    $url = 'index.php?action=' . $action;
+    if (count($params) > 0) {
+        $url = $url . '&' . http_build_query($params);
+    }
+    header('Location: ' . $url);
     exit;
 }
 
-function flash(string $type, string $msg): void { $_SESSION['flash'][] = ['type' => $type, 'msg' => $msg]; }
-
-function render_flashes(): void
+// Save a message to show on the next page
+function flash($type, $message)
 {
-    $items = $_SESSION['flash'] ?? [];
+    $_SESSION['flash'][] = ['type' => $type, 'msg' => $message];
+}
+
+// Show the saved messages, then delete them
+function render_flashes()
+{
+    $messages = [];
+    if (isset($_SESSION['flash'])) {
+        $messages = $_SESSION['flash'];
+    }
     unset($_SESSION['flash']);
-    foreach ($items as $f) {
-        echo '<div class="alert alert-' . e($f['type']) . '">' . e($f['msg']) . '</div>';
+
+    foreach ($messages as $message) {
+        echo '<div class="alert alert-' . e($message['type']) . '">' . e($message['msg']) . '</div>';
     }
 }
 
-function render_errors(array $errors): void
+// Show the list of form errors
+function render_errors($errors)
 {
-    if ($errors) {
+    if (count($errors) > 0) {
         echo '<div class="alert alert-error">';
-        foreach ($errors as $er) { echo '<div>' . e($er) . '</div>'; }
+        foreach ($errors as $error) {
+            echo '<div>' . e($error) . '</div>';
+        }
         echo '</div>';
     }
 }
 
-function csrf_field(): string
+// Hidden field with the security token, to put in every form
+function csrf_field()
 {
     return '<input type="hidden" name="csrf_token" value="' . e(UserController::getCsrfToken()) . '">';
 }
 
-function old(string $key, $default = ''): string { return e($_POST[$key] ?? $default); }
+// Give back the value the user typed in the form (after an error)
+function old($key, $default = '')
+{
+    if (isset($_POST[$key])) {
+        return e($_POST[$key]);
+    }
+    return e($default);
+}
 
- 
-function qs(array $override = []): string { return 'index.php?' . e(http_build_query(array_merge($_GET, $override))); }
+// Build a link to the current page, changing some parameters
+function qs($changes = [])
+{
+    $params = array_merge($_GET, $changes);
+    return 'index.php?' . e(http_build_query($params));
+}
 
-function role_label(string $r): string { return ['user' => 'Utilisateur', 'professional' => 'Professionnel', 'admin' => 'Administrateur'][$r] ?? $r; }
+// Name of a role in French
+function role_label($role)
+{
+    if ($role == 'user') {
+        return 'Utilisateur';
+    }
+    if ($role == 'professional') {
+        return 'Professionnel';
+    }
+    if ($role == 'admin') {
+        return 'Administrateur';
+    }
+    return $role;
+}
 
-function avatar_url(?string $photo): string { return $photo ? 'img/uploads/' . rawurlencode(basename($photo)) : 'img/avatar.svg'; }
+// Link to the profile picture (or the default picture)
+function avatar_url($photo)
+{
+    if ($photo) {
+        return 'img/uploads/' . rawurlencode(basename($photo));
+    }
+    return 'img/avatar.svg';
+}
+
+// Class "active" for the link of the current page in the menu
+function active_class($page, $currentPage)
+{
+    if ($page === $currentPage) {
+        return 'active';
+    }
+    return '';
+}
+
+// Value of an array, or a default value when it does not exist
+function get_value($array, $key, $default = '')
+{
+    if (isset($array[$key])) {
+        return $array[$key];
+    }
+    return $default;
+}

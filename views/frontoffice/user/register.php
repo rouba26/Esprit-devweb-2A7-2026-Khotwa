@@ -1,22 +1,39 @@
-<?php $pageTitle = 'Inscription'; $currentPage = 'register'; ?>
+<?php
+$pageTitle = 'Inscription';
+$currentPage = 'register';
+
+// list of errors (empty the first time)
+if (!isset($errors)) {
+    $errors = [];
+}
+
+// type of account: "user" or "professional"
+$type = 'user';
+if (isset($_POST['type'])) {
+    if ($_POST['type'] === 'professional') {
+        $type = 'professional';
+    }
+} elseif (isset($_GET['type']) && $_GET['type'] === 'professional') {
+    $type = 'professional';
+}
+
+// chosen speciality (after an error)
+$specialite = get_value($_POST, 'specialite', '');
+?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><?php require_once FRONT_INC . 'head.php'; ?></head>
+<head><?php include_once FRONT_INC . 'head.php'; ?></head>
 <body id="top" class="">
-<?php require_once FRONT_INC . 'spinner.php'; require_once FRONT_INC . 'navbar.php'; ?>
-<?php
-$type = $_POST['type'] ?? (($_GET['type'] ?? '') === 'professional' ? 'professional' : 'user');
-$type = $type === 'professional' ? 'professional' : 'user';
-?>
+<?php include_once FRONT_INC . 'spinner.php'; include_once FRONT_INC . 'navbar.php'; ?>
 <main class="page narrow">
   <div class="panel">
     <h1>Créer mon compte</h1>
-    <?php render_errors($errors ?? []); ?>
+    <?php render_errors($errors); ?>
     <form method="post" action="index.php?action=register" data-validate novalidate>
       <?= csrf_field() ?>
       <div class="seg">
-        <label><input type="radio" name="type" value="user" <?= $type === 'user' ? 'checked' : '' ?> data-type-switch> Je cherche de l'aide</label>
-        <label><input type="radio" name="type" value="professional" <?= $type === 'professional' ? 'checked' : '' ?> data-type-switch> Je suis professionnel(le)</label>
+        <label><input type="radio" name="type" value="user" <?php if ($type === 'user') { echo 'checked'; } ?> data-type-switch> Je cherche de l'aide</label>
+        <label><input type="radio" name="type" value="professional" <?php if ($type === 'professional') { echo 'checked'; } ?> data-type-switch> Je suis professionnel(le)</label>
       </div>
 
       <label for="username">Pseudo <small>(pas besoin de ton vrai nom)</small></label>
@@ -29,14 +46,14 @@ $type = $type === 'professional' ? 'professional' : 'user';
       <label for="password_confirm">Confirmer le mot de passe</label>
       <input type="password" id="password_confirm" name="password_confirm" autocomplete="new-password">
 
-      <fieldset class="pro-fields" data-pro-fields <?= $type === 'professional' ? '' : 'hidden' ?>>
+      <fieldset class="pro-fields" data-pro-fields <?php if ($type !== 'professional') { echo 'hidden'; } ?>>
         <legend>Ton profil professionnel</legend>
         <p class="hint">Ces informations sont vérifiées par l'équipe avant la validation de ton compte.</p>
         <label for="specialite">Spécialité</label>
         <select id="specialite" name="specialite">
           <option value="">Choisir…</option>
           <?php foreach (UserController::SPECIALITES as $s): ?>
-            <option <?= ($_POST['specialite'] ?? '') === $s ? 'selected' : '' ?>><?= e($s) ?></option>
+            <option <?php if ($specialite === $s) { echo 'selected'; } ?>><?= e($s) ?></option>
           <?php endforeach; ?>
         </select>
         <div class="row2">
@@ -57,6 +74,6 @@ $type = $type === 'professional' ? 'professional' : 'user';
     <p class="links"><span>Déjà inscrit(e) ? <a href="index.php?action=login">Se connecter</a></span></p>
   </div>
 </main>
-<?php require_once FRONT_INC . 'footer.php'; require_once FRONT_INC . 'scripts.php'; ?>
+<?php include_once FRONT_INC . 'footer.php'; include_once FRONT_INC . 'scripts.php'; ?>
 </body>
 </html>

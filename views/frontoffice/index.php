@@ -1,5 +1,5 @@
 <?php $pageTitle = 'Home'; ?>
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($pageTitle) ?> — KHOTWA</title><link rel="stylesheet" href="css/home-template.css"></head><body id="top"><?php require FRONT_INC . 'public_nav.php'; ?>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($pageTitle) ?> — KHOTWA</title><link rel="stylesheet" href="css/home-template.css"></head><body id="top"><?php include FRONT_INC . 'public_nav.php'; ?>
 <main id="main"><div class="page-flash"><?php render_flashes(); ?></div>
 <section class="hero2"><div class="container hero2-grid">
  <div><span class="badge">A space without judgment</span>
@@ -94,4 +94,4 @@
  <form id="capsule-form" novalidate><p id="capsule-error" class="alert" role="alert" hidden></p><div class="field"><label for="msg">Your message to your future self</label><textarea class="input" id="msg" name="msg" rows="4"></textarea></div>
  <div class="field"><label for="date">Open on</label><input class="input" type="date" id="date" name="date"></div>
  <button class="btn btn-primary" type="submit">Seal my capsule</button><p class="alert alert-success" id="capsule-ok" hidden style="margin-top:1rem">Your capsule is sealed in this browser.</p></form></div></div>
-<?php require FRONT_INC . 'public_footer.php'; ?><script src="js/home-template.js"></script></body></html>
+<?php include FRONT_INC . 'public_footer.php'; ?><script src="js/home-template.js"></script></body></html>

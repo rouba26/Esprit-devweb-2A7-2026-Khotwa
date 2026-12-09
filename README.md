@@ -9,7 +9,8 @@ Les informations et résultats sont **indicatifs** et ne remplacent pas un avis 
 
 ## Features
 - **Module User** (fait) : inscription / connexion / sessions sécurisées, rôles (`user`, `professional`, `admin`), CRUD des utilisateurs, profil, validation des professionnels, journal d'activité.
-- M1 Smart Orientation · M2 Medical Network · M3 Recovery Journey · M4 Emotional & Social Support · M5 Prevention & Education · M6 Awareness & Community (à compléter par chaque membre).
+- **M1 Smart Orientation** (fait) : questionnaire adaptatif et conditionnel, score pondéré, patterns comportementaux, Early Warning System, recommandations personnalisées avec feedback et préférences, comparaison, historique, statistiques, rapport PDF, Back Office du moteur. Les onglets « Vue d'ensemble » et « Mon résultat » sont actifs ; les autres onglets de l'espace restent visibles mais désactivés. Documentation : `docs/M1_SMART_ORIENTATION.md`.
+- M2 Medical Network · M3 Recovery Journey · M4 Emotional & Social Support · M5 Prevention & Education · M6 Awareness & Community (à compléter par chaque membre).
 
 ## Tech Stack
 - **Frontend** : HTML5, CSS3, JavaScript (vanilla)
@@ -68,7 +69,7 @@ Règle : **Model** = données seulement · **Controller** = toute la logique · 
 
 ## Ajouter un module (pour les autres membres)
 1. Branche : `git checkout dev && git pull && git checkout -b feature/module-xxx`
-2. Compléter `models/XxxModel.php` et `controllers/XxxController.php` (fichiers vides fournis).
+2. Créer `models/XxxModel.php` et `controllers/XxxController.php` (ce dépôt ne contient que le module User et M1 Smart Orientation).
 3. Ajouter vos tables à la fin de `database/khotwa.sql`.
 4. Ajouter vos pages dans `views/frontoffice/<module>/` et `views/backoffice/<module>/` **en utilisant les includes** (voir `views/frontoffice/user/login.php` comme modèle).
 5. Ajouter `require_once` + `case 'mon_action':` dans `index.php` ; protéger avec `UserController::requireAuth()` / `requireRole('admin')`.
@@ -86,3 +87,8 @@ Merci à nos tuteurs pour leur accompagnement.
 
 ## Version intégrée
 Base isolée : `khotwa_final`. Importer le SQL fourni dans phpMyAdmin. Les modules hors User restent des emplacements à développer. Le design de la foundation a été adapté au routeur MVC original.
+
+## M1 Smart Orientation – installation rapide
+- Nouvelle base : importer `database/khotwa.sql` (inclut M1). Base existante : importer `database/m1_smart_orientation.sql` (idempotent), puis une fois `database/m1_cleanup_hors_perimetre.sql`.
+- Front : `index.php?action=so_intro` · Back Office : `index.php?action=admin_so`.
+- Tests : `php tests/m1_scenarios.php` puis `python3 tests/m1_e2e.py` (voir la documentation M1).

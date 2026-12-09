@@ -1,13 +1,21 @@
-<?php $pageTitle = 'Mot de passe oublié'; $currentPage = 'login'; ?>
+<?php
+$pageTitle = 'Mot de passe oublié';
+$currentPage = 'login';
+
+// list of errors (empty the first time)
+if (!isset($errors)) {
+    $errors = [];
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><?php require_once FRONT_INC . 'head.php'; ?></head>
+<head><?php include_once FRONT_INC . 'head.php'; ?></head>
 <body id="top" class="">
-<?php require_once FRONT_INC . 'spinner.php'; require_once FRONT_INC . 'navbar.php'; ?>
+<?php include_once FRONT_INC . 'spinner.php'; include_once FRONT_INC . 'navbar.php'; ?>
 <main class="page narrow">
   <div class="panel">
     <h1>Mot de passe oublié</h1>
-    <?php render_errors($errors ?? []); ?>
+    <?php render_errors($errors); ?>
     <?php if (!empty($sent)): ?>
       <div class="alert alert-success">Si cette adresse correspond à un compte, un lien de réinitialisation vient d'être envoyé (valable 1 heure).</div>
       <?php if (!empty($devLink)): ?>
@@ -25,6 +33,6 @@
     <p class="links"><a href="index.php?action=login">← Retour à la connexion</a></p>
   </div>
 </main>
-<?php require_once FRONT_INC . 'footer.php'; require_once FRONT_INC . 'scripts.php'; ?>
+<?php include_once FRONT_INC . 'footer.php'; include_once FRONT_INC . 'scripts.php'; ?>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <?php $pageTitle = 'Dashboard'; $currentPage = 'dashboard'; ?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><?php require_once BACK_INC . 'head.php'; ?></head>
+<head><?php include_once BACK_INC . 'head.php'; ?></head>
 <body>
-<?php require_once BACK_INC . 'sidebar.php'; ?>
+<?php include_once BACK_INC . 'sidebar.php'; ?>
 <?php $maxM = max(1, max($stats['months'])); $maxD = max(1, max($stats['days'])); ?>
 <div class="stats-grid">
   <div class="stat-card stat"><div class="label">Comptes</div><div class="value"><?= (int) $stats['total'] ?></div></div>
@@ -25,6 +25,6 @@
     <?php endforeach; ?></div></div>
 </div>
 <p class="hint">Les statistiques sont agrégées et anonymisées : aucune donnée de santé personnelle n'est affichée ici.</p>
-<?php require_once BACK_INC . 'footer.php'; require_once BACK_INC . 'scripts.php'; ?>
+<?php include_once BACK_INC . 'footer.php'; include_once BACK_INC . 'scripts.php'; ?>
 </body>
 </html>

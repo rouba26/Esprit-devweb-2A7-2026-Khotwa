@@ -1,14 +1,37 @@
-<?php $pageTitle = 'Modifier mon profil'; $currentPage = 'profile'; ?>
+<?php
+$pageTitle = 'Modifier mon profil';
+$currentPage = 'profile';
+
+// lists of errors (empty the first time)
+if (!isset($errors)) {
+    $errors = [];
+}
+if (!isset($pwdErrors)) {
+    $pwdErrors = [];
+}
+
+// chosen speciality: what the user typed (after an error), or the saved one
+$specialite = $user->getSpecialite();
+if (isset($_POST['specialite'])) {
+    $specialite = $_POST['specialite'];
+}
+
+// saved values (empty text when there is no value)
+$ville = (string) $user->getVille();
+$telephone = (string) $user->getTelephone();
+$numeroOrdre = (string) $user->getNumeroOrdre();
+$description = (string) $user->getDescription();
+?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><?php require_once FRONT_INC . 'head.php'; ?></head>
+<head><?php include_once FRONT_INC . 'head.php'; ?></head>
 <body id="top" class="">
-<?php require_once FRONT_INC . 'spinner.php'; require_once FRONT_INC . 'navbar.php'; ?>
+<?php include_once FRONT_INC . 'spinner.php'; include_once FRONT_INC . 'navbar.php'; ?>
 <main class="page narrow-lg">
   <?php render_flashes(); ?>
   <div class="panel">
     <h1>Mes informations</h1>
-    <?php render_errors($errors ?? []); ?>
+    <?php render_errors($errors); ?>
     <form method="post" action="index.php?action=profile_edit" enctype="multipart/form-data" data-validate novalidate>
       <?= csrf_field() ?>
       <div class="welcome"><img class="avatar lg" src="<?= e(avatar_url($user->getPhoto())) ?>" alt="">
@@ -23,19 +46,19 @@
         <fieldset class="pro-fields"><legend>Profil professionnel</legend>
           <label for="specialite">Spécialité</label>
           <select id="specialite" name="specialite"><?php foreach (UserController::SPECIALITES as $s): ?>
-            <option <?= ($_POST['specialite'] ?? $user->getSpecialite()) === $s ? 'selected' : '' ?>><?= e($s) ?></option><?php endforeach; ?></select>
+            <option <?php if ($specialite === $s) { echo 'selected'; } ?>><?= e($s) ?></option><?php endforeach; ?></select>
           <div class="row2">
-            <div><label for="ville">Ville</label><input type="text" id="ville" name="ville" value="<?= old('ville', $user->getVille() ?? '') ?>" maxlength="100"></div>
-            <div><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" value="<?= old('telephone', $user->getTelephone() ?? '') ?>" maxlength="20"></div>
+            <div><label for="ville">Ville</label><input type="text" id="ville" name="ville" value="<?= old('ville', $ville) ?>" maxlength="100"></div>
+            <div><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" value="<?= old('telephone', $telephone) ?>" maxlength="20"></div>
           </div>
           <label for="numero_ordre">Numéro d'ordre / diplôme</label>
-          <input type="text" id="numero_ordre" name="numero_ordre" value="<?= old('numero_ordre', $user->getNumeroOrdre() ?? '') ?>" maxlength="50">
+          <input type="text" id="numero_ordre" name="numero_ordre" value="<?= old('numero_ordre', $numeroOrdre) ?>" maxlength="50">
           <div class="row2">
             <div><label for="horaire_debut">Début de journée</label><input type="time" id="horaire_debut" name="horaire_debut" value="<?= old('horaire_debut', substr((string) $user->getHoraireDebut(), 0, 5)) ?>"></div>
             <div><label for="horaire_fin">Fin de journée</label><input type="time" id="horaire_fin" name="horaire_fin" value="<?= old('horaire_fin', substr((string) $user->getHoraireFin(), 0, 5)) ?>"></div>
           </div>
           <label for="description">Présentation</label>
-          <textarea id="description" name="description" rows="4" maxlength="500"><?= old('description', $user->getDescription() ?? '') ?></textarea>
+          <textarea id="description" name="description" rows="4" maxlength="500"><?= old('description', $description) ?></textarea>
         </fieldset>
       <?php endif; ?>
       <button class="btn btn-primary" type="submit">Enregistrer</button>
@@ -44,7 +67,7 @@
 
   <div class="panel">
     <h2>Changer mon mot de passe</h2>
-    <?php render_errors($pwdErrors ?? []); ?>
+    <?php render_errors($pwdErrors); ?>
     <form method="post" action="index.php?action=password" data-validate novalidate>
       <?= csrf_field() ?>
       <label for="old_password">Ancien mot de passe</label>
@@ -69,6 +92,6 @@
     </form>
   </div>
 </main>
-<?php require_once FRONT_INC . 'footer.php'; require_once FRONT_INC . 'scripts.php'; ?>
+<?php include_once FRONT_INC . 'footer.php'; include_once FRONT_INC . 'scripts.php'; ?>
 </body>
 </html>

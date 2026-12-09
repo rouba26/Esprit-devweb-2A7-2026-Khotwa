@@ -71,13 +71,13 @@ class UserModel
     public static function fromArray(array $row): self
     {
         $u = new self();
-        $u->setId((int) ($row['id'] ?? 0));
-        $u->setUsername((string) ($row['username'] ?? ''));
-        $u->setEmail((string) ($row['email'] ?? ''));
-        $u->setPassword((string) ($row['password'] ?? ''));
-        $u->setRole((string) ($row['role'] ?? 'user'));
-        $u->setActif((int) ($row['actif'] ?? 1));
-        $u->setValide((int) ($row['valide'] ?? 1));
+        $u->setId((int) get_value($row, 'id', 0));
+        $u->setUsername((string) get_value($row, 'username', ''));
+        $u->setEmail((string) get_value($row, 'email', ''));
+        $u->setPassword((string) get_value($row, 'password', ''));
+        $u->setRole((string) get_value($row, 'role', 'user'));
+        $u->setActif((int) get_value($row, 'actif', 1));
+        $u->setValide((int) get_value($row, 'valide', 1));
         $u->setSpecialite(isset($row['specialite']) ? (string) $row['specialite'] : null);
         $u->setVille(isset($row['ville']) ? (string) $row['ville'] : null);
         $u->setTelephone(isset($row['telephone']) ? (string) $row['telephone'] : null);
@@ -86,12 +86,12 @@ class UserModel
         $u->setHoraireDebut(isset($row['horaire_debut']) ? (string) $row['horaire_debut'] : null);
         $u->setHoraireFin(isset($row['horaire_fin']) ? (string) $row['horaire_fin'] : null);
         $u->setPhoto(isset($row['photo']) ? (string) $row['photo'] : null);
-        $u->setTentatives((int) ($row['tentatives'] ?? 0));
+        $u->setTentatives((int) get_value($row, 'tentatives', 0));
         $u->setBloqueJusquA(isset($row['bloque_jusqu_a']) ? (string) $row['bloque_jusqu_a'] : null);
         $u->setResetToken(isset($row['reset_token']) ? (string) $row['reset_token'] : null);
         $u->setResetExpire(isset($row['reset_expire']) ? (string) $row['reset_expire'] : null);
         $u->setDerniereConnexion(isset($row['derniere_connexion']) ? (string) $row['derniere_connexion'] : null);
-        $u->setCreatedAt((string) ($row['created_at'] ?? ''));
+        $u->setCreatedAt((string) get_value($row, 'created_at', ''));
         return $u;
     }
 
