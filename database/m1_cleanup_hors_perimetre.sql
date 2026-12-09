@@ -1,0 +1,24 @@
+-- Supprime les tables qui ne font pas partie du projet (module Utilisateurs + M1 Smart Orientation).
+USE khotwa_final;
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS appointments;
+DROP TABLE IF EXISTS emotional_support_checkins;
+DROP TABLE IF EXISTS feedbacks;
+DROP TABLE IF EXISTS goal_templates;
+DROP TABLE IF EXISTS medical_days_off;
+DROP TABLE IF EXISTS medical_email_reminders;
+DROP TABLE IF EXISTS medical_external_reminders;
+DROP TABLE IF EXISTS medical_notice_reads;
+DROP TABLE IF EXISTS medical_push_subscriptions;
+DROP TABLE IF EXISTS medical_waitlist;
+DROP TABLE IF EXISTS orientation_goals;
+DROP TABLE IF EXISTS orientation_notifications;
+DROP TABLE IF EXISTS orientation_preferences;
+DROP TABLE IF EXISTS prevention_items;
+DROP TABLE IF EXISTS prevention_plans;
+DROP TABLE IF EXISTS professional_locations;
+DROP TABLE IF EXISTS recovery_plans;
+DROP TABLE IF EXISTS recovery_steps;
+DROP TABLE IF EXISTS roadmap_templates;
+DROP TABLE IF EXISTS roadmap_template_steps;
+SET FOREIGN_KEY_CHECKS = 1;
