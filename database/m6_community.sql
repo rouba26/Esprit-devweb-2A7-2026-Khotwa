@@ -1,7 +1,3 @@
--- Module M6 · Awareness & Community (Campaign + Event + inscriptions)
--- A coller a la fin de database/khotwa.sql (ou a executer une seule fois dans phpMyAdmin).
-USE khotwa_final;
-
 CREATE TABLE IF NOT EXISTS campaigns (
   id INT AUTO_INCREMENT PRIMARY KEY,
   titre VARCHAR(150) NOT NULL,
@@ -32,7 +28,6 @@ CREATE TABLE IF NOT EXISTS events (
   FOREIGN KEY (organisateur_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Table d'association (a valider avec le professeur) : qui est inscrit a quel evenement
 CREATE TABLE IF NOT EXISTS event_registrations (
   id INT AUTO_INCREMENT PRIMARY KEY,
   event_id INT NOT NULL,
@@ -43,7 +38,6 @@ CREATE TABLE IF NOT EXISTS event_registrations (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Donnees de demonstration (dates relatives a aujourd'hui) - a executer une seule fois
 INSERT INTO campaigns (titre, description, date_debut, date_fin) VALUES
 ('Mois sans alcool', 'Un mois pour faire le point, sans jugement, avec des ateliers et des rencontres ouvertes a tous.',
  DATE_SUB(CURDATE(), INTERVAL 5 DAY), DATE_ADD(CURDATE(), INTERVAL 25 DAY)),
