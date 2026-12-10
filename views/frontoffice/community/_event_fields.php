@@ -1,5 +1,4 @@
 <?php
-/* attend : $event (?EventModel), $campaigns (array). Partagé front (organisateur) + back (admin). */
 $val = fn(string $k, string $getter) => e($_POST[$k] ?? ($event ? ($event->$getter() ?? '') : ''));
 $selCamp = (int) ($_POST['campaign_id'] ?? ($event ? $event->getCampaignId() : (int) get_str('campaign')));
 $heureVal = e($_POST['heure'] ?? ($event ? substr($event->getHeure(), 0, 5) : ''));
