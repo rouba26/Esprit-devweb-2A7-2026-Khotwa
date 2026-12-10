@@ -1,4 +1,4 @@
-/* M6 : validation de confort côté navigateur (la vraie validation reste côté PHP). */
+
 (function () {
   'use strict';
   var form = document.querySelector('form[data-m6]');
