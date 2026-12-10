@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../models/EventModel.php';
 
-/** M6 · Événements : liste/filtres, calendrier, inscription, organisateur, admin, stats. */
+
 class EventController
 {
     private const PER_PAGE = 9;
@@ -17,8 +17,7 @@ class EventController
 
     public function __construct() { $this->db = Database::getConnexion(); }
 
-    // ---------- Outils ----------
-    /** État affiché : annule / passe / complet / ouvert. */
+
     public static function state(EventModel $e): string
     {
         if ($e->getStatut() === 'annule') { return 'annule'; }
@@ -61,13 +60,11 @@ class EventController
         return [array_map(fn(array $r) => EventModel::fromArray($r), $stmt->fetchAll()), $total];
     }
 
-    /** Ownership : admin, ou organisateur propriétaire de l'événement. */
     private function assertOwner(EventModel $e): void
     {
         if (($_SESSION['role'] ?? '') !== 'admin' && $e->getOrganisateurId() !== (int) $_SESSION['user_id']) { forbidden(); }
     }
 
-    // ---------- Front : lecture publique ----------
     public function index(): void
     {
         $f = [
@@ -106,7 +103,7 @@ class EventController
         render_view('frontoffice/community/event', compact('e', 'registered', 'days', 'canManage'));
     }
 
-    /** Calendrier mensuel généré côté serveur (aucune librairie, compatible CSP). */
+
     public function calendar(): void
     {
         $month = get_str('month');
@@ -124,8 +121,6 @@ class EventController
         render_view('frontoffice/community/calendar', compact('month', 'daysInMonth', 'offset', 'byDay', 'prev', 'next', 'label'));
     }
 
-    // ---------- Front : inscription ----------
-    /** Visiteur : on mémorise l'événement voulu, puis retour dessus après connexion. */
     public function loginRedirect(): void
     {
         $id = (int) get_str('id');
@@ -143,7 +138,7 @@ class EventController
         $db = $this->db;
         try {
             $db->beginTransaction();
-            $st = $db->prepare('SELECT * FROM events WHERE id = :id FOR UPDATE');   // verrou : deux personnes, dernière place
+            $st = $db->prepare('SELECT * FROM events WHERE id = :id FOR UPDATE');   
             $st->execute(['id' => $id]);
             $row = $st->fetch();
             $err = null;
@@ -214,7 +209,7 @@ class EventController
         render_view('frontoffice/community/my_events', compact('upcoming', 'past'));
     }
 
-    // ---------- Front : organisateur (professionnel validé ou admin) ----------
+    
     public function organized(): void
     {
         UserController::requireRole('professional', 'admin');
@@ -326,7 +321,7 @@ class EventController
         redirect('admin_events');
     }
 
-    // ---------- Inscrits (pseudos seulement) ----------
+  
     private function registrantRows(int $eventId): array
     {
         $st = $this->db->prepare('SELECT u.username, r.created_at FROM event_registrations r JOIN users u ON u.id = r.user_id WHERE r.event_id = :e ORDER BY r.id');
@@ -373,7 +368,7 @@ class EventController
         return preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;
     }
 
-    // ---------- Back : liste admin + stats ----------
+   
     public function adminList(): void
     {
         UserController::requireRole('admin');
