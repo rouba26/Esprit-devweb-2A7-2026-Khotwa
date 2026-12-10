@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../models/CampaignModel.php';
 
-/** M6 · Campagnes : lecture publique + CRUD admin. Le statut est calculé selon les dates. */
+
 class CampaignController
 {
     private PDO $db;
@@ -39,7 +39,7 @@ class CampaignController
         return array_map([$this, 'hydrate'], $rows);
     }
 
-    // ---------- Front (public) ----------
+
     public function index(): void
     {
         $f = in_array(get_str('statut'), ['planifiee', 'en_cours', 'terminee'], true) ? get_str('statut') : '';
@@ -64,7 +64,7 @@ class CampaignController
     public function create(): void { $this->form(false, false); }
     public function edit(): void   { $this->form(false, true); }
 
-    // ---------- Back (admin) ----------
+
     public function adminList(): void
     {
         UserController::requireRole('admin');
@@ -138,7 +138,7 @@ class CampaignController
         return [];
     }
 
-    /** Règle choisie : on refuse de supprimer une campagne qui contient encore des événements. */
+
     public function adminDelete(): void
     {
         UserController::requireRole('admin');
