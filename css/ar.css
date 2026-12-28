@@ -1,0 +1,67 @@
+/* Arabic pages only, loaded after everything else: letters, sizes, and the few places a mirror is not enough. */
+@font-face{font-family:"Readex Pro";font-weight:160 700;font-display:swap;src:url(../assets/fonts/readex-pro-arabic-full-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+/* the handwriting font has no Arabic letters: Ruqaa, the everyday Arabic handwriting, takes its place */
+@font-face{font-family:"Caveat";font-weight:500;font-display:swap;src:url(../assets/fonts/aref-ruqaa-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+/* joined letters: never spaced out, a little more height for the marks */
+:lang(ar) :is(h1,h2,h3,h4,p,a,b,strong,em,i,small,span,label,legend,button,input,select,textarea,li,dt,dd,th,td,summary,figcaption,blockquote){letter-spacing:0}
+:lang(ar) :is(h1,h2,h3,h4){line-height:1.32!important}
+:lang(ar) em,:lang(ar) i,:lang(ar) cite{font-style:normal}
+:lang(ar) .lg-word,:lang(ar) .brand span{letter-spacing:.09em}
+:lang(ar) :is(input[type=email],input[type=url],input[type=tel],input[type=password]){direction:ltr;text-align:right}
+:lang(ar){--hexp:0!important}
+/* Readex Pro stretches Arabic letters on its HEXP axis: only the logo keeps it */
+:lang(ar) :is(h1,h2,h3,h4,p,a,b,strong,small,span,button,li,dt,dd,legend,label,figcaption):not(.lg-word,.f-help-num){font-variation-settings:"HEXP" 0!important}
+/* arrows point the way you read */
+:lang(ar) svg:has(>use[href="#i-go"]),:lang(ar) .is-flip{scale:-1 1}
+/* the Arabic line under the logo already is the slogan */
+:lang(ar) .footer .f-lead+.ar{display:none}
+/* charts, maps and the board keep their own left to right */
+:lang(ar) :is(canvas,.leaflet-container){direction:ltr}
+/* the title already says it in Arabic */
+.kh-ch-dawn .kh-kufi{display:none}
+/* the intro: the haze sits behind the text, on the right, and covers the tree in the last scene */
+@media(min-width:1024px),(min-width:701px) and (orientation:landscape){
+  html.kh-3d .kh-stage::before{background:radial-gradient(62% 78% at 88% 54%,rgba(0,9,18,.74),rgba(0,9,18,.42) 48%,rgba(0,9,18,0) 100%)}
+  html.kh-3d .is-dawn .kh-stage::before{background:radial-gradient(62% 84% at 88% 48%,rgba(238,244,245,.92),rgba(238,244,245,.8) 48%,rgba(238,244,245,0) 100%)}
+}
+/* the same last scene as a still picture: moved left and faded, so the title stays clear of the mark */
+@media(orientation:landscape){
+  html:not(.kh-3d) .kh-ch-dawn{background:var(--mist)}
+  html:not(.kh-3d) .kh-ch-dawn .kh-still{transform:translateX(-24%);-webkit-mask-image:linear-gradient(90deg,#000 74%,transparent 98%);mask-image:linear-gradient(90deg,#000 74%,transparent 98%)}
+  html:not(.kh-3d) .kh-ch-dawn{overflow:hidden}
+}
+/* the diary: Arabic day names need a wider margin */
+.ko-days li{padding-right:4.7rem}
+/* the leaflet: the line is drawn and the steps climb from right to left */
+.ko-panel svg{scale:-1 1}
+/* the circle of chairs: the dark wall goes behind the text, the free chair under its button */
+.ko-stage img{scale:-1 1}
+/* the opening scene and its still pictures turn around too; the last one keeps the KHOTWA mark as it is */
+.kh-world,html:not(.kh-3d) .kh-ch:not(.kh-ch-dawn) .kh-still{scale:-1 1}
+/* doors with their plants, the shadow of the tree, the letter at dusk, the window, the valley at night */
+:is(.or-way,.or-door,.ko-way)>img,:is(.or-way,.or-door)>span,.ko-leaves{scale:-1 1}
+.or-street::before,.kh-explore-track::before,.kh-explore-track::after{scale:-1 1}
+.kw-letter .kw-bg,.ko-window,.kh-lantern{scale:-1 1}
+/* the pen points at the letter, chairs and the staircase face the text, the megaphone speaks to it */
+.ko-pen,.sup-letter header img,.sup-around svg,img[src*="/chair-"],img[src*="/megaphone"]{scale:-1 1}
+/* the circles: chairs, tea and lamps are placed from the left, so the whole rug turns */
+.sup-rug,.sup-held,.sup-talk{scale:-1 1}.sup-rug.is-flip{scale:none}
+/* inside a picture that is already turned, things keep their place from the left */
+.sup-held [class^=h-sky]{right:auto;left:11.92%}.sup-held :is(.h-held,canvas){right:auto;left:23.08%}.sup-held .h-glow{right:auto;left:77%}.r-alcool .sup-air{right:auto;left:43%}.t-small{transform-origin:88% 84%}.sup-talk.is-waiting .t-big{transform:translate(12%,7%)}.sup-circle:not(.is-closed):is(:hover,:focus-within) .sup-talk:not(.is-waiting) .t-small{transform:translate(-3%,-4%) scale(1.05)}
+/* my space: the room turns with the notebook, so the window stays beside it and the armchair and lamp in front */
+
+/* a word on the calendar page is wider than a number; Arabic handwriting is taller than its line */
+.pl-stand .md-cal strong{font-size:3.1rem;margin-top:26px}.md-desk .md-cal strong{font-size:3.2rem}
+
+/* Arabic letters join: no big first letter in the lessons */
+.edu-content p:first-child::first-letter{float:none;margin:0;font:inherit;line-height:inherit;color:inherit}
+/* the curve and the game boards keep their own direction, like every chart and chessboard */
+.so-chart,.chess-board,.connect-board{direction:ltr}
+/* handwriting under a notebook title needs room above it */
+.or-nb-t em{line-height:1.6;padding-top:.3rem}
+/* the day names are longer than "Mon": smaller, so they never touch */
+@media(max-width:620px){
+  .md-desk .md-cal strong{font-size:2.3rem}
+  .md-days span,.md-days small{font-size:.68rem}.md-days button{padding-left:0;padding-right:0}
+  .mn-cal .fc-col-header-cell,.com-cal th{font-size:.68rem}
+}

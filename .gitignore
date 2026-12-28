@@ -1,0 +1,25 @@
+config/mail.php
+config/local.php
+storage/*.log
+img/uploads/*
+!img/uploads/.gitkeep
+!img/uploads/.htaccess
+.vscode/
+*.zip
+__pycache__/
+*.pyc
+tools/3d/node_modules/
+tools/3d/film/out/
+tools/3d/test/out/
+
+# M2: local speech service (never commit model weights or secrets)
+voice_service/.venv/
+storage/voice_token.txt
+storage/ai_token.txt
+storage/voice_models/
+storage/companions/*.json
+
+# M6 Event Assistant: runtime files, never commit
+event_service/.venv/
+storage/event_ai_token.txt
+storage/event_ai_models/

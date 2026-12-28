@@ -1,0 +1,16 @@
+# No list of files when a folder has no index page
+Options -Indexes
+
+# Notes, exports, logs and scripts are for the team, never for the browser
+<FilesMatch "(^\.|\.(md|sql|log|py|sh|ps1|bak|zip|ini|lock|yml|txt)$)">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "^Dockerfile$">
+  Require all denied
+</FilesMatch>
+
+# Local configuration files
+<FilesMatch "^(local|mail)\.php$">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,4 @@
+/* M2 · Medical Network : règles ajoutées par l'équipe M2 à front.css,
+   isolées ici pour ne pas modifier le design du Front Office M1. */
+.push-control[aria-pressed=true]{background:#d8ebe1;border-color:#d8ebe1}.push-control:disabled{opacity:.6;cursor:wait}
+.kh-medical img.avatar.lg{width:84px;height:84px;object-fit:cover}

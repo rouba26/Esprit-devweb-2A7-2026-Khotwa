@@ -1,0 +1,11 @@
+<main id="main" class="hm-page">
+  <div class="container"><h1>Six doors, open any one</h1><p class="mn-lead">There is no order. Start with what you need today.</p></div>
+  <div class="hm-doors"><div class="container">
+    <a href="index.php?action=info&amp;page=smart-orientation"><span class="or-door" data-d="orient" aria-hidden="true"><img src="assets/world/door-orient.webp" width="1000" height="1029" alt="" loading="lazy"><span><i></i><i></i></span></span><strong>Smart Orientation</strong><small>Understand where you are and which way to go.</small></a>
+    <a href="index.php?action=medical_network"><span class="or-door" data-d="medical" aria-hidden="true"><img src="assets/world/door-medical.webp" width="1000" height="1029" alt="" loading="lazy"><span><i></i><i></i></span></span><strong>Medical Network</strong><small>Find a professional and book a time.</small></a>
+    <a href="index.php?action=info&amp;page=recovery-journey"><span class="or-door" data-d="recovery" aria-hidden="true"><img src="assets/world/door-recovery.webp" width="1000" height="1029" alt="" loading="lazy"><span><i></i><i></i></span></span><strong>Recovery Journey</strong><small>Set goals and build your house, one goal at a time.</small></a>
+    <a href="index.php?action=info&amp;page=emotional-support"><span class="or-door" data-d="support" aria-hidden="true"><img src="assets/world/door-support.webp" width="1000" height="1029" alt="" loading="lazy"><span><i></i><i></i></span></span><strong>Emotional Support</strong><small>Breathe by a candle, sit in a circle, write a letter.</small></a>
+    <a href="index.php?action=info&amp;page=prevention"><span class="or-door" data-d="learn" aria-hidden="true"><img src="assets/world/door-learn.webp" width="1000" height="1029" alt="" loading="lazy"><span><i></i><i></i></span></span><strong>Prevention</strong><small>Short lessons, quizzes and myths to check.</small></a>
+    <a href="index.php?action=campaigns"><span class="or-door" data-d="community" aria-hidden="true"><img src="assets/world/door-community.webp" width="1000" height="1029" alt="" loading="lazy"><span><i></i><i></i></span></span><strong>Awareness</strong><small>Campaign posters and events to join.</small></a>
+  </div></div>
+</main>

@@ -1,0 +1,8 @@
+<?php
+// buttons of the account in the menu of the public pages
+// "My space" goes to the back office for an admin
+$spaceAction = 'dashboard';
+if (get_value($_SESSION, 'role') === 'admin') {
+    $spaceAction = 'admin';
+}
+if (empty($_SESSION['user_id'])): ?><a class="btn btn-sm" href="index.php?action=login">Login</a><a class="btn btn-sm btn-primary" href="index.php?action=register">Sign Up</a><?php else: ?><a class="nav-me" href="index.php?action=<?= $spaceAction ?>" aria-label="My space" title="My space"<?= ($_GET['action'] ?? '') === $spaceAction ? ' aria-current="page"' : '' ?>><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 11.8 12 4l8.4 7.8"/><path d="M5.8 10v8.2A1.8 1.8 0 0 0 7.6 20h8.8a1.8 1.8 0 0 0 1.8-1.8V10"/><path d="M9.8 20v-4.6a1.4 1.4 0 0 1 1.4-1.4h1.6a1.4 1.4 0 0 1 1.4 1.4V20"/></g></svg></a><a class="nav-me" href="index.php?action=profile" aria-label="My profile" title="My profile"<?= in_array($_GET['action'] ?? '', ['profile', 'profile_edit'], true) ? ' aria-current="page"' : '' ?>><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.6" r="3.7"/><path d="M5 19.6v-1.1a4.6 4.6 0 0 1 4.6-4.6h4.8a4.6 4.6 0 0 1 4.6 4.6v1.1z"/></g></svg></a><a class="btn btn-sm btn-primary" href="index.php?action=logout">Log out</a><?php endif; ?>

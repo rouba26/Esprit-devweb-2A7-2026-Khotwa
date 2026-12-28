@@ -1,0 +1,5 @@
+__pycache__
+*.pyc
+test_ai.py
+.htaccess
+README.md

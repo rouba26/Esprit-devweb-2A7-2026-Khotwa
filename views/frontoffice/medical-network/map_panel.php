@@ -1,0 +1,5 @@
+<section class="mn-map md-map kh-map-zone" id="explorer">
+  <div class="md-map-say"><h2>Care near you</h2>
+  <p>The practices that chose to appear on the map. Tap a pin to open the profile.</p></div>
+  <div id="medical-map" data-locations="<?= e(json_encode($locations, JSON_UNESCAPED_UNICODE)) ?>"></div><p id="map-status"></p>
+<?php if ($role === 'professional'): ?><form action="index.php?action=medical_location" method="post" id="location-form" novalidate><?= csrf_field() ?><p>Only select the public location of your practice.</p><input name="latitude" type="hidden"><input name="longitude" type="hidden"><label>Public address of the practice <input id="kh-address" type="search" placeholder="Avenue Habib Bourguiba, Tunis"></label><button type="button" id="kh-search">Search</button><button type="button" id="kh-gps">Use my location</button><div id="kh-results"></div><p id="kh-selection" aria-live="polite">Click on the map to place your practice.</p><button class="btn btn-primary">Save</button><p id="location-error"></p></form><?php endif; ?></section>

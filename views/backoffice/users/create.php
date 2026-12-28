@@ -1,0 +1,1 @@
+<?php ad_open('Add an account', 'The person can log in right away with this email and password.', [], ['Accounts', ad_url('admin_users')]); require __DIR__ . '/_form.php'; ad_close(['js/validation.js']); ?>

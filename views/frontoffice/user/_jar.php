@@ -1,0 +1,10 @@
+<?php
+/* The jar on the hall shelf: one light for each of the last 30 days with a mood, in the colour of that day, the oldest at the bottom.
+   $lights: moods 1 to 5, oldest first. The empty jar and the places come from tools/3d/companion/jar.js. */
+$at = [[119, 399, 0.24], [162, 382, -0.11], [276, 386, -0.04], [238, 387, -0.01], [52, 389, 0.08], [198, 377, -0.16], [89, 369, -0.02], [217, 353, -0.03], [256, 347, -0.12], [169, 341, -0.26], [56, 355, 0.16], [123, 350, 0.15], [88, 332, 0.11], [196, 327, 0.05], [234, 315, -0.22], [151, 310, -0.24], [274, 318, 0.07], [41, 315, 0.06], [117, 294, -0.15], [76, 294, -0], [209, 285, -0.21], [248, 289, 0.03], [167, 294, 0.28], [45, 268, -0.09], [129, 263, -0.06], [277, 262, -0.02], [201, 252, -0.15], [90, 254, -0.05], [239, 252, 0.16], [165, 246, 0.09]]; // x, y, depth
+$in = []; foreach (array_slice($lights, -30) as $i => $m) { $in[] = [...$at[$i], $m]; }
+usort($in, static fn($a, $b) => $a[2] <=> $b[2]); // the ones at the back first
+$tone = [1 => ['#FFA25E', '#D9541F', '#A83C14'], ['#FFBE78', '#EE7626', '#C45312'], ['#FFDC98', '#FA9C2E', '#DB7612'], ['#FFF0BE', '#FFBE3C', '#EE9A1E'], ['#FFFCE6', '#FFDC66', '#FFBE38']];
+?>
+<svg viewBox="0 0 318 440" aria-hidden="true"><defs><?php foreach ($tone as $m => [$a, $b, $c]): ?><radialGradient id="jl<?= $m ?>" cx=".42" cy=".36" r=".66"><stop stop-color="<?= $a ?>"/><stop offset=".6" stop-color="<?= $b ?>"/><stop offset="1" stop-color="<?= $c ?>"/></radialGradient><radialGradient id="jh<?= $m ?>"><stop offset=".3" stop-color="<?= $b ?>" stop-opacity=".5"/><stop offset="1" stop-color="<?= $b ?>" stop-opacity="0"/></radialGradient><?php endforeach; ?></defs>
+<?php foreach ($in as [$x, $y, $z, $m]): $r = round(17.9 * (1 + $z * .16), 1); ?><circle cx="<?= $x ?>" cy="<?= $y ?>" r="<?= round($r * (1.7 + $m * .17), 1) ?>" fill="url(#jh<?= $m ?>)"/><circle cx="<?= $x ?>" cy="<?= $y ?>" r="<?= $r ?>" fill="url(#jl<?= $m ?>)"/><?php endforeach; ?></svg><img src="<?= so_asset('assets/places/jar.webp') ?>" width="318" height="440" alt="">
