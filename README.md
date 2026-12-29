@@ -184,6 +184,14 @@ The GitHub **Contributors**, commit history and pull requests identify the actua
 - Demonstration video.
 - Commercial poster.
 
+## M3 – Aziz Task Tracking
+
+Personal task tracking space for **M3 – Recovery Journey (Aziz)**:
+
+- [M3_AZIZ_TODO.md](docs/M3_AZIZ/M3_AZIZ_TODO.md) — Remaining M3 tasks and priorities
+- [M3_AZIZ_DONE.md](docs/M3_AZIZ/M3_AZIZ_DONE.md) — Completed and verified M3 features
+- [M3_AZIZ_PROGRESS.md](docs/M3_AZIZ/M3_AZIZ_PROGRESS.md) — Overall progress dashboard and blockers
+
 ## Documentation and tests
 
 - [M1 Smart Orientation](docs/M1_SMART_ORIENTATION.md)
