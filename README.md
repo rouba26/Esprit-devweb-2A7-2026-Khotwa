@@ -1,94 +1,183 @@
-# Khotwa – Plateforme de prévention des addictions
+# KHOTWA — Every Step Matters
 
-> **Ose le premier pas.**
+**Addiction prevention, guidance and recovery support**
 
-## Overview
-Projet réalisé dans le cadre de **Projet Technologies Web 2A** à **Esprit School of Engineering – Tunisia** (année universitaire 2026-2027).
-Khotwa aide les jeunes à **prévenir**, **s'orienter** et **être accompagnés** face aux addictions (alcool, drogues), avec anonymat/pseudonymat et sans jugement.
-Les informations et résultats sont **indicatifs** et ne remplacent pas un avis médical.
+KHOTWA is a web platform developed as part of the **Web Technologies Project (2A)** at **ESPRIT School of Engineering, Tunisia — 2026–2027**. It connects prevention, self-reflection, professional support, recovery tracking, education and community engagement in one experience.
 
-## Features
-- **Module User** (fait) : inscription / connexion / sessions sécurisées, rôles (`user`, `professional`, `admin`), CRUD des utilisateurs, profil, validation des professionnels, journal d'activité.
-- **M1 Smart Orientation** (fait) : questionnaire adaptatif et conditionnel, score pondéré, patterns comportementaux, Early Warning System, recommandations personnalisées avec feedback et préférences, comparaison, historique, statistiques, rapport PDF, Back Office du moteur. Les onglets « Vue d'ensemble » et « Mon résultat » sont actifs ; les autres onglets de l'espace restent visibles mais désactivés. Documentation : `docs/M1_SMART_ORIENTATION.md`.
-- M2 Medical Network · M3 Recovery Journey · M4 Emotional & Social Support · M5 Prevention & Education · M6 Awareness & Community (à compléter par chaque membre).
+The project is an academic prototype. It is not a medical diagnosis, treatment or emergency service. Use fictional data during demonstrations.
 
-## Tech Stack
-- **Frontend** : HTML5, CSS3, JavaScript (vanilla)
-- **Backend** : PHP 8+ (architecture MVC), PDO
-- **Base de données** : MySQL / MariaDB (XAMPP)
+## Integrated modules
 
-## Architecture (MVC)
-```
-khotwa/
-├── index.php            Point d'entrée + routeur (?action=...)
-├── config/              database.php (PDO Singleton), config.php, helpers.php
-├── models/              1 Model par entité (attributs privés + getters/setters)
-├── controllers/         1 Controller par entité (logique métier + SQL préparé)
+| Module | Main capabilities |
+| --- | --- |
+| **M1 — Smart Orientation** | Adaptive assessment, weighted scores, behavioral patterns, personalized guidance, assessment history and reports. |
+| **M2 — Medical Network** | Professional directory and matching, appointments, online consultations, calendar, availability and days off, in-app reminders, consultation reports, voice dictation and medical statistics. |
+| **M3 — Recovery Journey** | Personal goals, daily progress, interactive recovery world, smart suggestions, recovery lab and progress analytics. |
+| **M4 — Emotional & Social Support** | Moderated support groups, anonymous posts, mood check-ins, private letters, similar-experience matching (Echoes) and support guide. |
+| **M5 — Prevention & Education** | Academy, learning content, quizzes, learning progress, educational games and professional/admin content management. |
+| **M6 — Awareness & Community** | Awareness campaigns, event management, registration, event calendar and personalized event recommendations. |
+
+All six modules share the same PHP application, session, user roles, navigation and database. User management includes registration, authentication, profile, professional approval and administration.
+
+## Advanced features
+
+- **Voice-to-Consultation (M2):** local multilingual speech recognition with faster-whisper. A validated professional dictates a report field, reviews the transcript and saves it through the existing PHP consultation workflow.
+- **Smart Event Assistant (M6):** natural-language event discovery using local semantic similarity (Sentence Transformers), with a TF-IDF fallback. PHP checks actual availability and registration rules before displaying event suggestions.
+- **Smart Orientation and intelligent recovery tools (M1/M3):** personalized guidance, pattern detection, recovery analytics and locally hosted AI features where configured.
+- **Emotional support (M4):** private letter drafting and similar-experience matching; AI-dependent features require their local service or configured provider.
+
+## Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| Front end | HTML5, CSS3, JavaScript, Leaflet/OpenStreetMap, FullCalendar |
+| Back end | PHP 8+, MVC, object-oriented PHP, PDO |
+| Database | MySQL / MariaDB |
+| Local AI | Python 3.11, Flask/Waitress, faster-whisper, FastAPI, scikit-learn, Sentence Transformers; optional Docker/Ollama |
+| Collaboration | Git and GitHub |
+| Development | XAMPP (Apache, MySQL), Visual Studio Code |
+
+## Project structure
+
+```text
+final-khotwa/
+├── index.php                  # Front controller and application routes
+├── config/                    # Shared configuration, PDO, authentication helpers
+├── controllers/               # Request processing, access checks and business rules
+├── models/                    # Entities, data access and analysis
 ├── views/
-│   ├── frontoffice/     includes/ (head, spinner, navbar, footer, scripts) + pages
-│   └── backoffice/      includes/ (head, sidebar, footer, scripts) + pages
-├── css/  js/  img/  lib/
-├── database/khotwa.sql  Structure + données de démonstration
-└── storage/             mails.log (mails simulés en local)
+│   ├── frontoffice/           # Member and professional interfaces
+│   └── backoffice/            # Administration interfaces
+├── css/ js/ img/ assets/ lib/ # Interface, client scripts and assets
+├── database/                  # Integrated schema, seed data and migrations
+├── voice_service/             # M2 local speech transcription
+├── event_service/             # M6 local event recommendation engine
+├── ai_service/                # Other local AI services
+├── services/                  # Shared application services
+├── docs/                      # Module documentation
+└── tests/                     # Unit, integration and scenario test scripts
 ```
-Règle : **Model** = données seulement · **Controller** = toute la logique · **View** = affichage seulement (`e()` / `htmlspecialchars` sur chaque sortie).
 
-## Getting Started
-1. Installer **XAMPP** (PHP ≥ 8.0) et démarrer **Apache** + **MySQL**.
-2. Cloner le dépôt dans `C:\xampp\htdocs\` :
-   `git clone <url-du-depot> khotwa-final`
-3. Ouvrir **phpMyAdmin**---(http://localhost/phpmyadmin)--- → onglet **SQL** → coller le contenu de `database/khotwa.sql` → **Exécuter**.
-4. Copier `config/local.example.php` vers `config/local.php` et le remplir (compte MySQL, adresse du site, mode développement). Sans ce fichier, le site utilise le compte par défaut de XAMPP.
-5. Ouvrir <http://localhost/khotwa-final/index.php>
+## Installation on Windows (XAMPP)
 
-**Comptes de démonstration** (mot de passe : `Khotwa@2026`) :
-| Rôle | E-mail |
-|---|---|
-| Administrateur | admin@khotwa.tn |
-| Utilisateur | sami@khotwa.tn |
-| Professionnel validé | sonia@khotwa.tn |
-| Professionnel en attente | karim@khotwa.tn |
+### 1. Requirements
 
-> Mot de passe oublié en local : aucun mail n'est envoyé, le lien s'affiche à l'écran (`'debug' => true` dans `config/local.php`) et est copié dans `storage/mails.log`.
+- XAMPP with Apache, PHP 8+ and MariaDB/MySQL (PHP PDO MySQL, cURL and mbstring).
+- Git and a modern browser (Chrome or Edge recommended).
+- Python 3.11 (64-bit) for the local Python services.
+- Internet access for the initial download of AI dependencies/models and for external maps or video services.
+- Docker Desktop only if using the Docker-based AI service; see [DOCKER_WINDOWS.md](DOCKER_WINDOWS.md).
 
-## Module User – fonctionnalités métier
-**Basic** : recherche · filtre par rôle et par état · tri · pagination · blocage/déblocage · changement de rôle · validation/refus des professionnels · profil · changement de mot de passe · messages clairs · redirection selon le rôle.
-**Avancées** : mot de passe oublié (jeton à usage unique, 1 h) · protection brute force (5 échecs → 15 min) · historique des connexions + journal d'activité · statistiques (inscriptions, connexions) · photo de profil sécurisée · export CSV · suppression de son propre compte (RGPD) · anti-robot · déconnexion immédiate d'un compte bloqué.
+### 2. Get the application
 
-## Sécurité
-| Risque | Protection |
-|---|---|
-| Injection SQL | Requêtes préparées PDO (`EMULATE_PREPARES = false`), listes blanches pour le tri |
-| Mots de passe | `password_hash()` / `password_verify()` |
-| XSS | `e()` en sortie, validation en entrée, Content-Security-Policy |
-| CSRF | Jeton par session sur **tous** les formulaires POST |
-| Fixation / vol de session | `session_regenerate_id`, cookie HttpOnly + SameSite, expiration 30 min |
-| Élévation de privilèges | Rôle jamais choisi par le formulaire public ; rôle relu en base à chaque page ; `requireRole()` |
-| Brute force | Verrouillage temporaire du compte |
-| Upload | Type MIME réel, taille ≤ 2 Mo, nom aléatoire, exécution PHP interdite dans `img/uploads/` |
+Clone the team's GitHub repository into the XAMPP document root, using the actual repository URL:
 
-## Ajouter un module (pour les autres membres)
-1. Branche : `git checkout dev && git pull && git checkout -b feature/module-xxx`
-2. Créer `models/XxxModel.php` et `controllers/XxxController.php` (ce dépôt ne contient que le module User et M1 Smart Orientation).
-3. Ajouter vos tables à la fin de `database/khotwa.sql`.
-4. Ajouter vos pages dans `views/frontoffice/<module>/` et `views/backoffice/<module>/` **en utilisant les includes** (voir `views/frontoffice/user/login.php` comme modèle).
-5. Ajouter `require_once` + `case 'mon_action':` dans `index.php` ; protéger avec `UserController::requireAuth()` / `requireRole('admin')`.
-6. Commits courts et fréquents, puis Pull Request vers `dev`.
+```powershell
+cd C:\xampp\htdocs
+git clone <TEAM_REPOSITORY_URL> final-khotwa
+cd final-khotwa
+```
 
-## Contributors
-- … – Module User
-- … – M1 · … – M2 · … – M3 · … – M4 · … – M5 · … – M6
+Alternatively, extract the source archive to `C:\xampp\htdocs\final-khotwa`. Confirm that `index.php` is directly inside that folder.
 
-## Academic Context
-Developed at **Esprit School of Engineering – Tunisia** · Projet Technologies Web 2A · 2026-2027
+### 3. Prepare the database
 
-## Acknowledgments
-Merci à nos tuteurs pour leur accompagnement.
+1. Start Apache and MySQL in the XAMPP control panel.
+2. Open [phpMyAdmin](http://localhost/phpmyadmin/).
+3. For a **new installation**, import `database/khotwa_integration.sql`. It creates the `khotwa_integration` database used by `config/database.php`.
+4. Select **khotwa_integration** in phpMyAdmin, then import the following additional schema migrations in order (the base SQL does not contain these tables):
+   - `database/migration_journey_smart.sql` — M3 smart journey.
+   - `database/migration_m4_mes_mots.sql` — M4 private letters.
+   - `database/migration_m4_echoes.sql` — M4 Echoes consent and helpfulness.
+5. Optional: import `database/migration_m4_local_ai_seed.sql` only when you need its fictional M4 demo posts.
 
-## Version intégrée
-Base isolée : `khotwa_final`. Importer le SQL fourni dans phpMyAdmin. Les modules hors User restent des emplacements à développer. Le design de la foundation a été adapté au routeur MVC original.
+If upgrading an existing database, **export a backup first** and check which schema migrations are already applied. Do not delete an existing database or blindly import legacy scripts from `database/sources/`. The migration named `migration_khotwa_final_add_m2_m3_m4_m5_m6.sql` targets a different legacy database (`khotwa_final`), not the default fresh installation.
 
-## M1 Smart Orientation – installation rapide
-- Nouvelle base : importer `database/khotwa.sql` (inclut M1). Base existante : importer `database/m1_smart_orientation.sql` (idempotent), puis une fois `database/m1_cleanup_hors_perimetre.sql`.
-- Front : `index.php?action=so_intro` · Back Office : `index.php?action=admin_so`.
-- Tests : `php tests/m1_scenarios.php` puis `python3 tests/m1_e2e.py` (voir la documentation M1).
+### 4. Set local configuration
+
+The default local connection is XAMPP's `root` account with an empty password. If your installation uses different credentials, copy `config/local.example.php` to `config/local.php` and set your own values. Set a correct `base_url` (or leave it empty for local URL detection).
+
+Never commit `config/local.php`, `config/mail.php`, real credentials, API keys or local AI tokens.
+
+Open the platform at:
+
+**http://localhost/final-khotwa/**
+
+If your folder name differs, use the actual folder name in the browser URL.
+
+### 5. Start the local AI services
+
+Open a separate PowerShell window for each service and keep it open during demonstration.
+
+**M2 — Voice-to-Consultation**
+
+```powershell
+cd C:\xampp\htdocs\final-khotwa\voice_service
+.\start_voice.bat
+```
+
+Wait for the service on `127.0.0.1:8765`. The first start downloads Whisper model weights and installs dependencies. In the professional consultation form, select a completed appointment, check the service, choose a field and language, allow the microphone, record fictional speech, stop and review the text. See [M2 final upgrade](docs/M2_FINAL_UPGRADE.md).
+
+**M6 — Smart Event Assistant**
+
+```powershell
+cd C:\xampp\htdocs\final-khotwa\event_service
+.\start_event_ai.bat
+```
+
+Wait for the service on `127.0.0.1:8767`. The launcher uses semantic mode when available and may fall back to TF-IDF. To start the lightweight mode explicitly, run `.\start_event_ai.bat lexical`. Test it with published future events with remaining seats. See [M6 Event Assistant](docs/M6_EVENT_ASSISTANT.md).
+
+**Other AI features (M1/M3/M4)**
+
+The local AI service uses port 8001; see [AI service](ai_service/README.md), [Docker instructions](DOCKER_WINDOWS.md) and [integration report](RAPPORT_INTEGRATION.md) for configuration. AI features may be unavailable until the applicable services/models are ready. Never expose local AI service endpoints to the public internet.
+
+### 6. Demo accounts
+
+The SQL seed provides fictional accounts for local academic demonstrations (local demo password documented in the original project: `Khotwa@2026`).
+
+| Role | Login |
+| --- | --- |
+| Administrator | `admin@khotwa.tn` |
+| Member / patient | `sami@khotwa.tn` |
+| Approved professional | `sonia@khotwa.tn` |
+| Professional awaiting approval | `karim@khotwa.tn` |
+
+Change demo passwords and use restricted database credentials before any deployment beyond localhost. Do not enter real patient information.
+
+## Validation scenario
+
+1. **Member:** sign in and complete a Smart Orientation assessment.
+2. **Medical Network:** find a professional by specialty/city and request an appointment.
+3. **Professional:** accept the request and manage availability; use an already completed fictional appointment to open a consultation report.
+4. **Voice-to-Consultation:** dictate a field, verify transcription, complete the required fields, and save the report.
+5. **Recovery and support:** track a goal, view recovery progress and explore support and educational features.
+6. **Community:** discover a relevant event using Smart Event Assistant and register.
+7. **Administrator:** demonstrate professional approval, module management, moderation, statistics and activity logs.
+
+Check the full integrated scenario and services on the actual demonstration computer before validation. Keep a completed fictional appointment and suitable future events ready.
+
+## Security and data protection
+
+The implementation includes role-based access, session handling, password hashing, prepared PDO queries, CSRF checks, input validation, and ownership checks for sensitive actions. Clinical notes should never appear in public data or demo logs. Voice transcription assists documentation but does not produce a diagnosis.
+
+Runtime dependencies, model weights, local configuration, generated caches, logs, tokens and user uploads must stay outside Git; they are recreated or configured locally.
+
+## Team collaboration
+
+The team's contribution history should remain visible through individual commits, feature branches and pull requests. Reuse the existing repository rather than creating a new repository from the ZIP. Review changed files before committing, and merge into the agreed integration branch after team review.
+
+The GitHub **Contributors**, commit history and pull requests identify the actual contributors. The six module owners are responsible for presenting their own contributions during validation; the integrated source archive itself is not a substitute for Git history.
+
+## Documentation and tests
+
+- [Integration documentation](README_INTEGRATION.md) and [integration report](RAPPORT_INTEGRATION.md)
+- [M1 Smart Orientation](docs/M1_SMART_ORIENTATION.md)
+- [M2 validation plan](docs/M2_PLAN_VALIDATION.md) and [M2 final upgrade](docs/M2_FINAL_UPGRADE.md)
+- [M4 integration](docs/M4_INTEGRATION.md)
+- [M6 Smart Event Assistant](docs/M6_EVENT_ASSISTANT.md)
+
+Test scripts are stored in `tests/` (including `m1_scenarios.php`, `m2_front_unit.cjs`, `m2_php_lint.bat`, `test_event_assistant.py` and integration/back-office scenarios). Run the relevant tests with their prerequisites and test database configured before the final validation. This README does not claim that all tests passed on your computer.
+
+---
+
+Developed for Projet Technologies Web 2A — ESPRIT, 2026–2027.
