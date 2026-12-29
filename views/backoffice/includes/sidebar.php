@@ -24,7 +24,10 @@ $adminName = get_value($_SESSION, 'username');
       <a class="soon" href="#">M2 · Medical Network</a>
       <a class="soon" href="#">M3 · Recovery Journey</a>
       <a class="soon" href="#">M4 · Emotional Support</a>
-      <a class="soon" href="#">M5 · Prevention &amp; Edu</a>
+      <a class="<?= active_class('education', $currentPage) ?>" href="index.php?action=admin_learning_stats">◈ M5 · Prevention &amp; Edu</a>
+      <a class="<?= active_class('lessons', $currentPage) ?>" href="index.php?action=admin_lessons">  · Lessons</a>
+      <a class="<?= active_class('quizzes', $currentPage) ?>" href="index.php?action=admin_quizzes">  · Quizzes &amp; games</a>
+      <a class="<?= active_class('myths', $currentPage) ?>" href="index.php?action=admin_myths">  · Myth or fact</a>
       <a class="soon" href="#">M6 · Awareness</a>
       <div class="nav-title">Navigation</div>
       <a href="index.php?action=home">↗ Voir le site</a>

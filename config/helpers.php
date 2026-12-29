@@ -116,3 +116,24 @@ function get_value($array, $key, $default = '')
     }
     return $default;
 }
+
+// Academy (M5): names of the lesson categories, levels and statuses
+const LESSON_CATEGORIES = ['alcool' => 'Alcohol', 'drogues' => 'Drugs', 'tabac' => 'Tobacco', 'sante_mentale' => 'Mental health', 'proches' => 'Helping a loved one'];
+const LESSON_LEVELS = ['debutant' => 'Beginner', 'intermediaire' => 'Intermediate', 'avance' => 'Advanced'];
+function lesson_category_label($c) { return LESSON_CATEGORIES[$c] ?? (string) $c; }
+function lesson_level_label($l) { return LESSON_LEVELS[$l] ?? (string) $l; }
+function lesson_status_label($s) { return ['brouillon' => 'Draft', 'publie' => 'Published'][$s] ?? (string) $s; }
+
+// True on the M5 Prevention & Education pages (Academy, lessons, quizzes): loads css/m5.css
+function is_m5_page()
+{
+    return defined('KHOTWA_M5_PAGE') && KHOTWA_M5_PAGE;
+}
+
+if (!function_exists('so_asset')) {
+    function so_asset(string $path): string
+    {
+        $file = dirname(__DIR__) . '/' . $path;
+        return e(is_file($file) ? $path . '?v=' . filemtime($file) : $path);
+    }
+}

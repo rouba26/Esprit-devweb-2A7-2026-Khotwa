@@ -14,3 +14,8 @@ if (isset($pageTitle)) {
 <?php if (!empty($isOrientationPage)): ?>
 <link rel="stylesheet" href="<?= so_asset('css/orientation.css') ?>">
 <?php endif; ?>
+
+<?php if (is_m5_page()): ?>
+<!-- M5 · Prevention & Education -->
+<link rel="stylesheet" href="css/m5.css">
+<?php endif; ?>

@@ -16,6 +16,9 @@ include_once __DIR__ . '/orientation.php';
 include_once __DIR__ . '/../models/UserModel.php';
 include_once __DIR__ . '/../models/QuestionModel.php';
 include_once __DIR__ . '/../models/AssessmentModel.php';
+// M5 · Prevention & Education (Academy)
+include_once __DIR__ . '/../models/LessonModel.php';
+include_once __DIR__ . '/../models/QuizModel.php';
 
 // Small library to make PDF files
 include_once __DIR__ . '/../lib/SimplePdf.php';
@@ -37,3 +40,7 @@ include_once __DIR__ . '/../controllers/UserController.php';
 include_once __DIR__ . '/../controllers/AssessmentController.php';
 include_once __DIR__ . '/../controllers/QuestionController.php';
 include_once __DIR__ . '/../controllers/OrientationAdminController.php';
+// M5 · Prevention & Education controllers
+include_once __DIR__ . '/../controllers/LessonController.php';
+include_once __DIR__ . '/../controllers/QuizController.php';
+include_once __DIR__ . '/../controllers/LearningController.php';

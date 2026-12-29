@@ -23,11 +23,12 @@ if (!empty($_SESSION['user_id'])) { $_SESSION['last_activity'] = time(); }
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://cdnjs.cloudflare.com");
 
  
 include_once __DIR__ . '/config/config.php';
 include_once __DIR__ . '/config/helpers.php';
+include_once __DIR__ . '/config/helpers_admin.php';
  
  
 
@@ -35,6 +36,10 @@ $user = new UserController();
 
  
 $action = is_string($_GET['action'] ?? null) ? $_GET['action'] : 'home';
+
+// M5 · Prevention & Education : pages that load css/m5.css
+const M5_ACTIONS = ['academy', 'lesson', 'lesson_mine', 'lesson_form', 'quiz_take', 'quiz_result', 'quiz_form', 'academy_progress'];
+define('KHOTWA_M5_PAGE', in_array($action, M5_ACTIONS, true));
 
 switch ($action) {
      
@@ -105,6 +110,35 @@ switch ($action) {
     case 'admin_so_assessment':        (new OrientationAdminController())->assessmentView();   break;
     case 'admin_so_assessment_delete': (new OrientationAdminController())->assessmentDelete(); break;
     case 'admin_so_settings':        (new OrientationAdminController())->settings();      break;
+
+
+    // ---------------- M5 · Prevention & Education « Academy » (Front Office)
+    case 'academy':              (new LessonController())->catalogue();          break;
+    case 'lesson':               (new LessonController())->show();               break;
+    case 'lesson_mine':          (new LessonController())->mine();               break;
+    case 'lesson_form':          (new LessonController())->form();               break;
+    case 'lesson_delete':        (new LessonController())->deleteMine();         break;
+    case 'quiz_take':            (new QuizController())->take();                 break;
+    case 'quiz_result':          (new QuizController())->result();               break;
+    case 'quiz_form':            (new QuizController())->form();                 break;
+    case 'quiz_delete':          (new QuizController())->deleteMine();           break;
+    case 'academy_progress':     (new LearningController())->progress();         break;
+    case 'lesson_finish':        (new LearningController())->toggleFinished();   break;
+    case 'lesson_save':          (new LearningController())->toggleSaved();      break;
+    case 'myth_answer':          (new LearningController())->answerMyth();       break;
+
+    // ---------------- M5 · Prevention & Education (Back Office)
+    case 'admin_lessons':        (new LessonController())->adminList();          break;
+    case 'admin_lesson_status':  (new LessonController())->adminStatus();        break;
+    case 'admin_lesson_form':    (new LessonController())->form(true);           break;
+    case 'admin_lesson_delete':  (new LessonController())->adminDelete();        break;
+    case 'admin_quizzes':        (new QuizController())->adminList();            break;
+    case 'admin_quiz_delete':    (new QuizController())->adminDelete();          break;
+    case 'admin_quiz_form':      (new QuizController())->form(true);             break;
+    case 'admin_myths':          (new LearningController())->adminMyths();       break;
+    case 'admin_myth_toggle':    (new LearningController())->adminMythToggle();  break;
+    case 'admin_myth_delete':    (new LearningController())->adminMythDelete();  break;
+    case 'admin_learning_stats': (new LearningController())->adminStats();       break;
 
     default:                $user->notFound();
 }

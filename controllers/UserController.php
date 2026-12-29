@@ -41,10 +41,10 @@ class UserController
     }
 
     // Only users with this role can see the page
-    public static function requireRole(string $role): void
+    public static function requireRole(string ...$roles): void
     {
         self::requireAuth();
-        if (!isset($_SESSION['role']) || $_SESSION['role'] !== $role) {
+        if (!isset($_SESSION['role']) || !in_array($_SESSION['role'], $roles, true)) {
             http_response_code(403);
             self::view('errors/403');
             exit;
@@ -72,7 +72,7 @@ class UserController
     }
 
     // Checks the security token sent by the form
-    private static function checkCsrf(): bool
+    public static function checkCsrf(): bool
     {
         if (!isset($_POST['csrf_token']) || !is_string($_POST['csrf_token'])) {
             return false;
