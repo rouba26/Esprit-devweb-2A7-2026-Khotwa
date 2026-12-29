@@ -1,92 +1,98 @@
-# Khotwa M2 V13 – Clean version
+# M2 — Medical Network
 
-Voir `INSTALL_V13.md` pour l’installation et les tests. Le système Push et les rappels planifiés ont été retirés.
+**KHOTWA | ESPRIT — Web Technologies Project 2A | 2026–2027**
 
-# Khotwa – Plateforme de prévention des addictions
+## Objective
 
-> **Ose le premier pas.**
+Medical Network connects members with verified health professionals and supports the appointment-to-consultation workflow within the integrated KHOTWA platform. This is an academic prototype; demonstrations must use fictional data, not clinical records.
 
-## Overview
-Projet réalisé dans le cadre de **Projet Technologies Web 2A** à **Esprit School of Engineering – Tunisia** (année universitaire 2026-2027).
-Khotwa aide les jeunes à **prévenir**, **s'orienter** et **être accompagnés** face aux addictions (alcool, drogues), avec anonymat/pseudonymat et sans jugement.
-Les informations et résultats sont **indicatifs** et ne remplacent pas un avis médical.
+## Basic business functionality
 
-## Features
-- **Module User** (fait) : inscription / connexion / sessions sécurisées, rôles (`user`, `professional`, `admin`), CRUD des utilisateurs, profil, validation des professionnels, journal d'activité.
-- M1 Smart Orientation · M2 Medical Network · M3 Recovery Journey · M4 Emotional & Social Support · M5 Prevention & Education · M6 Awareness & Community (à compléter par chaque membre).
+- Browse professionals, filter by specialty and city, and search the directory.
+- Create, modify and cancel an appointment as a member.
+- Accept or decline requests, manage availability and days off, and mark a finished appointment as completed as a professional.
+- Create, view, edit and delete consultation reports with authorized roles.
+- Administration of appointments and consultations, and role-based access to private reports.
 
-## Tech Stack
-- **Frontend** : HTML5, CSS3, JavaScript (vanilla)
-- **Backend** : PHP 8+ (architecture MVC), PDO
-- **Base de données** : MySQL / MariaDB (XAMPP)
+## Advanced functionality
 
-## Architecture (MVC)
+| Feature | Implementation and value |
+| --- | --- |
+| Professional matching | Specialty and city match scores, then the next actual available slot and name, help users find a suitable professional. |
+| Availability management | Real working hours, appointment conflicts, days off and free slots are checked before accepting reservations. |
+| Reminders | In-app reminders for confirmed appointments, with a notification count, read status and snooze. No background SMS/email delivery is claimed. |
+| Medical statistics | Back-office totals, appointment status, monthly trends, filters by year and mode, and aggregated CSV export. |
+| Voice-to-Consultation | Local AI converts authorized speech into the selected consultation report field, then the professional reviews the editable text. |
+
+Online appointments use Jitsi and the map uses Leaflet/OpenStreetMap. These integrations need internet access. An online room is accessible only to the linked accounts during the configured appointment window.
+
+## Architecture
+
+```text
+Browser (HTML / CSS / JS)
+    -> index.php?action=...
+    -> PHP controllers (business logic and authorization)
+    -> PDO / MySQL (appointments, consultations and related tables)
+    -> PHP views
+
+Voice-to-Consultation:
+Browser microphone -> POST to PHP -> authenticated local Python service
+    -> faster-whisper model -> transcription -> editable report field
+    -> normal PHP report validation and save
 ```
-khotwa/
-├── index.php            Point d'entrée + routeur (?action=...)
-├── config/              database.php (PDO Singleton), config.php, helpers.php
-├── models/              1 Model par entité (attributs privés + getters/setters)
-├── controllers/         1 Controller par entité (logique métier + SQL préparé)
-├── views/
-│   ├── frontoffice/     includes/ (head, spinner, navbar, footer, scripts) + pages
-│   └── backoffice/      includes/ (head, sidebar, footer, scripts) + pages
-├── css/  js/  img/  lib/
-├── database/khotwa.sql  Structure + données de démonstration
-└── storage/             mails.log (mails simulés en local)
+
+| Location | Role |
+| --- | --- |
+| `controllers/AppointmentController.php`, `ConsultationController.php` | Appointment and consultation workflows |
+| `controllers/SmartHealthController.php`, `MedicalToolsController.php`, `MedicalStatsController.php` | Advanced medical functions, tools and metrics |
+| `controllers/VoiceConsultationController.php` | PHP gateway for service status and transcription |
+| `controllers/MedicalAudit.php` | Medical activity traceability |
+| `models/AppointmentModel.php`, `ConsultationModel.php`, `SmartHealthModel.php` | Entities and data operations |
+| `views/frontoffice/medical-network/` | Member/professional interface and voice panel |
+| `views/backoffice/appointments/`, `views/backoffice/consultations/` | Administration interface |
+| `js/voice-consultation.js` | Microphone recording, service checks and transcript insertion |
+| `voice_service/server.py` | Local Flask API and Whisper inference |
+| `voice_service/start_voice.bat`, `requirements.txt` | Service startup and reproducible environment |
+
+## Business rules and validation
+
+- A professional must be approved; a member must be authenticated.
+- Requested slots must be valid and available. Conflicting appointments and blocked days are rejected.
+- The professional may not mark a future or still-running appointment as completed.
+- A consultation report belongs to a completed appointment; the same appointment cannot receive duplicate reports. Report access is restricted.
+- The professional reviews the transcript; it does not generate diagnoses or automatically save reports.
+- PHP server-side validation and JavaScript form checks complement PDO prepared queries, sessions, authorization and CSRF checks.
+
+## Run the module
+
+Use the team's existing integrated application and database: `database/khotwa_integration.sql`, database name `khotwa_integration`. For general installation and additional module migrations, consult the project's root README and integration documentation. Do not replace the shared database with legacy module SQL.
+
+For voice transcription, install Python 3.11 64-bit and start the service from the project folder in a separate PowerShell window:
+
+```powershell
+cd voice_service
+.\start_voice.bat
 ```
-Règle : **Model** = données seulement · **Controller** = toute la logique · **View** = affichage seulement (`e()` / `htmlspecialchars` sur chaque sortie).
 
-## Getting Started
-1. Installer **XAMPP** (PHP ≥ 8.0) et démarrer **Apache** + **MySQL**.
-2. Cloner le dépôt dans `C:\xampp\htdocs\` :
-   `git clone <url-du-depot> khotwa-final`
-3. Ouvrir **phpMyAdmin** → onglet **SQL** → coller le contenu de `database/khotwa.sql` → **Exécuter**.
-4. Vérifier `config/database.php` (hôte, utilisateur, mot de passe MySQL) et `BASE_URL` dans `config/config.php`.
-5. Ouvrir <http://localhost/khotwa-final/index.php>
+The first launch installs dependencies and downloads the multilingual Whisper base model. Wait for the local service on `127.0.0.1:8765`; keep the terminal open. PHP cURL and mbstring, a compatible browser and microphone permission are required. The local model/token, virtual environment and runtime files must not be committed to Git.
 
-**Comptes de démonstration** (mot de passe : `Khotwa@2026`) :
-| Rôle | E-mail |
-|---|---|
-| Administrateur | admin@khotwa.tn |
-| Utilisateur | sami@khotwa.tn |
-| Professionnel validé | sonia@khotwa.tn |
-| Professionnel en attente | karim@khotwa.tn |
+### Demo scenario
 
-> Mot de passe oublié en local : aucun mail n'est envoyé, le lien s'affiche à l'écran (`APP_DEBUG = true`) et est copié dans `storage/mails.log`.
+1. Sign in as a member and find a professional.
+2. Reserve an appointment; sign in as the professional and accept it.
+3. Use an already completed fictional appointment that has no consultation report.
+4. Open **Consultations → New report** and select that appointment.
+5. Under Voice-to-Consultation, check service status, choose a field, language and authorized dictation, then record and stop.
+6. Review the transcribed text, complete all required fields and save.
+7. Verify the report and explore the administration statistics and activity log.
 
-## Module User – fonctionnalités métier
-**Basic** : recherche · filtre par rôle et par état · tri · pagination · blocage/déblocage · changement de rôle · validation/refus des professionnels · profil · changement de mot de passe · messages clairs · redirection selon le rôle.
-**Avancées** : mot de passe oublié (jeton à usage unique, 1 h) · protection brute force (5 échecs → 15 min) · historique des connexions + journal d'activité · statistiques (inscriptions, connexions) · photo de profil sécurisée · export CSV · suppression de son propre compte (RGPD) · anti-robot · déconnexion immédiate d'un compte bloqué.
+The voice service is a local speech-recognition feature, not a clinical decision-making system. Never dictate real patient information in the academic demonstration.
 
-## Sécurité
-| Risque | Protection |
-|---|---|
-| Injection SQL | Requêtes préparées PDO (`EMULATE_PREPARES = false`), listes blanches pour le tri |
-| Mots de passe | `password_hash()` / `password_verify()` |
-| XSS | `e()` en sortie, validation en entrée, Content-Security-Policy |
-| CSRF | Jeton par session sur **tous** les formulaires POST |
-| Fixation / vol de session | `session_regenerate_id`, cookie HttpOnly + SameSite, expiration 30 min |
-| Élévation de privilèges | Rôle jamais choisi par le formulaire public ; rôle relu en base à chaque page ; `requireRole()` |
-| Brute force | Verrouillage temporaire du compte |
-| Upload | Type MIME réel, taille ≤ 2 Mo, nom aléatoire, exécution PHP interdite dans `img/uploads/` |
+## Tests and documentation
 
-## Ajouter un module (pour les autres membres)
-1. Branche : `git checkout dev && git pull && git checkout -b feature/module-xxx`
-2. Compléter `models/XxxModel.php` et `controllers/XxxController.php` (fichiers vides fournis).
-3. Ajouter vos tables à la fin de `database/khotwa.sql`.
-4. Ajouter vos pages dans `views/frontoffice/<module>/` et `views/backoffice/<module>/` **en utilisant les includes** (voir `views/frontoffice/user/login.php` comme modèle).
-5. Ajouter `require_once` + `case 'mon_action':` dans `index.php` ; protéger avec `UserController::requireAuth()` / `requireRole('admin')`.
-6. Commits courts et fréquents, puis Pull Request vers `dev`.
+- `tests/m2_php_lint.bat` — PHP syntax checks.
+- `tests/m2_front_unit.cjs` — front-end validation tests.
+- [Final upgrade and validation instructions](M2_FINAL_UPGRADE.md).
+- [M2 validation plan](M2_PLAN_VALIDATION.md).
 
-## Contributors
-- … – Module User
-- … – M1 · … – M2 · … – M3 · … – M4 · … – M5 · … – M6
-
-## Academic Context
-Developed at **Esprit School of Engineering – Tunisia** · Projet Technologies Web 2A · 2026-2027
-
-## Acknowledgments
-Merci à nos tuteurs pour leur accompagnement.
-
-## Version intégrée
-Base isolée : `khotwa_final`. Importer le SQL fourni dans phpMyAdmin. Les modules hors User restent des emplacements à développer. Le design de la foundation a été adapté au routeur MVC original.
+The final test results must be checked on the team's demonstration computer.
