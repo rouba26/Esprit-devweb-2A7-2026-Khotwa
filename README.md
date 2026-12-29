@@ -74,21 +74,21 @@ Clone the team's GitHub repository into the XAMPP document root, using the actua
 
 ```powershell
 cd C:\xampp\htdocs
-git clone <TEAM_REPOSITORY_URL> final-khotwa
-cd final-khotwa
+git clone https://github.com/rouba26/Esprit-devweb-2A7-2026-Khotwa.git khotwa-integration
+cd khotwa-integration
 ```
 
-Alternatively, extract the source archive to `C:\xampp\htdocs\final-khotwa`. Confirm that `index.php` is directly inside that folder.
+Alternatively, extract the source archive to `C:\xampp\htdocs\khotwa-integration`. Confirm that `index.php` is directly inside that folder.
 
 ### 3. Prepare the database
 
 1. Start Apache and MySQL in the XAMPP control panel.
 2. Open [phpMyAdmin](http://localhost/phpmyadmin/).
 3. For a **new installation**, import `database/khotwa_integration.sql`. It creates the `khotwa_integration` database used by `config/database.php`.
-4. Select **khotwa_integration** in phpMyAdmin, then import the following additional schema migrations in order (the base SQL does not contain these tables):
-   - `database/migration_journey_smart.sql` — M3 smart journey.
-   - `database/migration_m4_mes_mots.sql` — M4 private letters.
-   - `database/migration_m4_echoes.sql` — M4 Echoes consent and helpfulness.
+4. Select **khotwa_integration** in phpMyAdmin, then import the following additional schema migrations in order (the base SQL already includes `journey_worlds`, `journey_steps`, `journey_marks`, `journey_stones`, `journey_things`, `journey_gifts`, and `journey_ideas`, but does **not** contain these 3 migrations):
+   - `database/migration_journey_smart.sql` — M3 smart journey (`journey_shown`, `journey_events`).
+   - `database/migration_m4_mes_mots.sql` — M4 private letters (`support_letters`).
+   - `database/migration_m4_echoes.sql` — M4 Echoes consent and helpfulness (`echo_consents`, `echo_helpful`).
 5. Optional: import `database/migration_m4_local_ai_seed.sql` only when you need its fictional M4 demo posts.
 
 If upgrading an existing database, **export a backup first** and check which schema migrations are already applied. Do not delete an existing database or blindly import legacy scripts from `database/sources/`. The migration named `migration_khotwa_final_add_m2_m3_m4_m5_m6.sql` targets a different legacy database (`khotwa_final`), not the default fresh installation.
@@ -129,7 +129,9 @@ Wait for the service on `127.0.0.1:8767`. The launcher uses semantic mode when a
 
 **Other AI features (M1/M3/M4)**
 
-The local AI service uses port 8001; see [AI service](ai_service/README.md), [Docker instructions](DOCKER_WINDOWS.md) and [integration report](RAPPORT_INTEGRATION.md) for configuration. AI features may be unavailable until the applicable services/models are ready. Never expose local AI service endpoints to the public internet.
+The local AI service uses port 8001; see [AI service](ai_service/README.md) and [Docker instructions](DOCKER_WINDOWS.md) for configuration. AI features may be unavailable until the applicable services/models are ready. Never expose local AI service endpoints to the public internet.
+
+> **Note (Windows Python venv):** If a `.venv/` folder was copied from another machine, delete and recreate it locally (`py -3.11 -m venv .venv`) before running the Python service launchers.
 
 ### 6. Demo accounts
 
@@ -168,13 +170,28 @@ The team's contribution history should remain visible through individual commits
 
 The GitHub **Contributors**, commit history and pull requests identify the actual contributors. The six module owners are responsible for presenting their own contributions during validation; the integrated source archive itself is not a substitute for Git history.
 
+## Deliverables & validation checklist
+
+### Repository deliverables (GitHub)
+- Integrated 6-module PHP MVC application (`M1` to `M6`) with shared auth, roles, and database.
+- Advanced AI / local-service module features (Voice-to-Consultation M2, Recovery Lab & My World M3, Mes Mots / Echoes M4, Smart Event Assistant M6).
+- Collaborative Git history (individual branches, descriptive commits, Pull Requests).
+- Complete project and module documentation (`README.md` + `docs/`).
+
+### Individual / presentation deliverables (outside source code)
+- LinkedIn post / communication deliverable.
+- Live oral demonstration.
+- Demonstration video.
+- Commercial poster.
+
 ## Documentation and tests
 
-- [Integration documentation](README_INTEGRATION.md) and [integration report](RAPPORT_INTEGRATION.md)
 - [M1 Smart Orientation](docs/M1_SMART_ORIENTATION.md)
 - [M2 validation plan](docs/M2_PLAN_VALIDATION.md) and [M2 final upgrade](docs/M2_FINAL_UPGRADE.md)
-- [M4 integration](docs/M4_INTEGRATION.md)
-- [M6 Smart Event Assistant](docs/M6_EVENT_ASSISTANT.md)
+- [M3 Recovery Journey](docs/M3_RECOVERY_JOURNEY.md), [M3 TODO list](docs/M3_TODO.md) and [M3 legacy README](docs/M3_README.md)
+- [M4 integration](docs/M4_INTEGRATION.md) and [M4 README](docs/M4_README.md)
+- [M5 Prevention & Education](docs/M5_README.md)
+- [M6 Smart Event Assistant](docs/M6_EVENT_ASSISTANT.md) and [M6 README](docs/M6_README.md)
 
 Test scripts are stored in `tests/` (including `m1_scenarios.php`, `m2_front_unit.cjs`, `m2_php_lint.bat`, `test_event_assistant.py` and integration/back-office scenarios). Run the relevant tests with their prerequisites and test database configured before the final validation. This README does not claim that all tests passed on your computer.
 
