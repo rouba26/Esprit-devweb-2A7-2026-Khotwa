@@ -60,7 +60,7 @@
 
 ### Internationalisation & Design
 - [x] Feuilles de style dédiées M3 (`css/m3.css`, `css/place-journey.css`, `css/place-world.css`, `css/recovery-lab.css`)
-- [x] Feuilles RTL pour l'arabe (`css/rtl/m3.css`, `css/rtl/place-journey.css`, `css/rtl/place-world.css`)
+- [x] Feuilles RTL pour l'arabe (`css/rtl/m3.css`, `css/rtl/place-journey.css`, `css/rtl/place-world.css`, `css/rtl/recovery-lab.css`)
 - [x] Documentation complète M3 (`docs/M3_RECOVERY_JOURNEY.md`)
 
 ---
@@ -72,7 +72,7 @@
 - [ ] Mettre à jour les anciens sélecteurs M3 dans `tests/integration_e2e.py` (adaptés à la nouvelle interface *My World*)
 - [ ] Tester le parcours complet M3 dans un vrai navigateur sur XAMPP (Windows) : Chrome, Firefox, mobile 375 px
 - [ ] Vérifier visuellement le rendu Arabe (RTL) sur `m3_index`, `world_new` et `m3_lab`
-- [ ] Vérifier que `css/rtl/recovery-lab.css` est généré après le prochain passage de `tools/rtl.mjs`
+- [x] Créer `css/rtl/recovery-lab.css` pour la prise en charge Arabe (RTL) du *Recovery Lab*
 
 ### Fonctionnalités & UX
 - [ ] Valider le fonctionnement de bout en bout du service Python optionnel `ai_service` (port `8001`) avec `config/journey_ai.php`

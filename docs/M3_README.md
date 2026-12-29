@@ -89,20 +89,24 @@ Base isolée : `khotwa_final`. Importer le SQL fourni dans phpMyAdmin. Les modul
 
 ---
 
-## M3 · Recovery Journey (Goal + Progress)
+## M3 · Recovery Journey (Version intégrée)
 
-Le module M3 est intégré à l'application MVC existante. Il conserve exactement **deux entités métier** :
+> **Documentation complète à jour :** voir [M3_RECOVERY_JOURNEY.md](M3_RECOVERY_JOURNEY.md) et la checklist [M3_TODO.md](M3_TODO.md).  
+> Ce fichier conserve la présentation d'origine du module M3 mise à jour pour la base intégrée `khotwa_integration`.
 
-- `goals` : objectifs personnels, type, catégorie, valeurs de départ/cible, dates et statut.
-- `progress` : une saisie quotidienne par objectif, valeur, humeur (1–5) et note privée.
+Le module M3 est intégré à l'application MVC existante autour de :
+
+- `goals` et `progress` : objectifs personnels et suivi quotidien.
+- `journey_worlds`, `journey_steps`, `journey_marks`, `journey_stones`, `journey_things`, `journey_gifts`, `journey_ideas` : espace *My World* et catalogue Back Office.
+- `journey_shown`, `journey_events` (`database/migration_journey_smart.sql`) : suivi intelligent.
 
 ### Installation de la base de données
 
 1. Démarrer Apache et MySQL dans XAMPP.
-2. Importer `database/khotwa.sql` dans phpMyAdmin. Ce fichier contient la base, les utilisateurs et les deux tables M3.
-3. Si tu as déjà importé la base principale, importer uniquement `database/m3_recovery_journey.sql`. Les tables sont créées avec `IF NOT EXISTS`.
-4. Vérifier que `config/database.php` pointe vers `khotwa_final` (configuration locale déjà utilisée par ce projet).
-5. Ouvrir `http://localhost/khotwa-new/index.php?action=m3_index` après connexion.
+2. Importer `database/khotwa_integration.sql` dans phpMyAdmin (contient `goals`, `progress` et les tables `journey_*` de base).
+3. Importer ensuite `database/migration_journey_smart.sql` (idempotent) pour `journey_shown` et `journey_events`.
+4. Vérifier que `config/database.php` pointe vers `khotwa_integration` (configuration par défaut du projet).
+5. Ouvrir `http://localhost/khotwa-integration/index.php?action=m3_index` après connexion.
 
 ### Routes M3
 
@@ -131,9 +135,9 @@ Le module M3 est intégré à l'application MVC existante. Il conserve exactemen
 8. Living Recovery World : jardin animé évoluant selon les progrès enregistrés.
 9. Time Machine : jalons visuels pour relire le parcours sans classement ni comparaison.
 10. Accès à la communauté M4 pour découvrir les échanges ; aucun faux avis client n’est inventé et les témoignages doivent être volontaires et modérés.
-8. Calendrier d'humeur sur 90 jours.
-9. Objectifs en retard, transitions de statut et suggestions d'ajustement.
-10. Rapport privé imprimable/enregistrable en PDF par le navigateur et export CSV.
+11. Calendrier d'humeur / historique du parcours (anciennement sur 90 jours, unifié dans *My World* et *Recovery Lab*).
+12. Objectifs en retard, transitions de statut et suggestions d'ajustement.
+13. Rapport et analyses *Recovery Lab* (`m3_lab`) : *Recovery Twin*, détection d'anomalies, simulateur et analyse locale de journal.
 
 Des compléments sont inclus : filtres, recommandations par règles, historique quotidien, dashboard admin agrégé, export CSV admin agrégé, journalisation des actions importantes et liens d'orientation vers M2/M4.
 
