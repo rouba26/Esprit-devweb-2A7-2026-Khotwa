@@ -1,0 +1,90 @@
+/* M4 · Feature 2: Les Échos */
+.ec-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0.65rem 0 0.85rem;
+  cursor: pointer;
+}
+
+.ec-panel {
+  background: rgba(255, 252, 246, 0.96);
+  color: #1f2b2e;
+  border: 1px solid rgba(10, 111, 120, 0.2);
+  border-radius: 12px;
+  padding: 0.85rem;
+  margin: 0.75rem 0 0.9rem;
+}
+
+.ec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.ec-head strong {
+  color: #0a5860;
+  font-size: 0.95rem;
+}
+
+.ec-head span {
+  font-size: 0.8rem;
+  color: #4f666b;
+}
+
+.ec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ec-card {
+  background: #fff;
+  border: 1px solid rgba(10, 111, 120, 0.16);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+}
+
+.ec-card p {
+  margin: 0 0 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.ec-help-btn {
+  background: #eef5f5;
+  color: #0a5860;
+  border: 1px solid rgba(10, 111, 120, 0.24);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.ec-help-btn[disabled] {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.ec-alert {
+  background: #fff4df;
+  color: #6b4300;
+  border: 1px solid #e6b85c;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.ec-mine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.65rem 0 0.25rem;
+  font-size: 0.84rem;
+}
