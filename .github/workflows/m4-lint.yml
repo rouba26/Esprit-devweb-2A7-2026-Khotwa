@@ -1,0 +1,51 @@
+name: M4 Syntax & Quality Check
+
+on:
+  push:
+    branches:
+      - M4-Emotional-and-Social-Support
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  php-lint:
+    name: PHP 8.3 Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Lint all PHP files
+        run: |
+          set -e
+          COUNT=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" > /dev/null
+            COUNT=$((COUNT + 1))
+          done < <(find . -name '*.php' -not -path './docs/*' -print0)
+          echo "All $COUNT PHP files passed syntax check."
+
+  python-lint:
+    name: Python AI Services Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compile Python services
+        run: |
+          set -e
+          python -m py_compile ai_service/*.py voice_service/*.py tests/*.py
+          echo "All Python AI service files compiled cleanly."
