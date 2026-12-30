@@ -11,6 +11,9 @@ class CampaignModel
     private string $createdAt = '';
     private string $statut = 'planifiee';   // calculé selon les dates (non stocké en base)
     private int $nbEvents = 0;              // champ d'affichage (sous-requête)
+    private int $supportGoal = 100;         // objectif de soutiens (barre de progression)
+    private int $nbSupports = 0;            // champ d'affichage (sous-requête)
+    private bool $supportedByMe = false;    // champ d'affichage (membre connecté)
 
     public function getId(): int { return $this->id; }
     public function setId(int $id): void { $this->id = $id; }
@@ -31,6 +34,14 @@ class CampaignModel
     public function getNbEvents(): int { return $this->nbEvents; }
     public function setNbEvents(int $nbEvents): void { $this->nbEvents = $nbEvents; }
 
+    public function getSupportGoal(): int { return $this->supportGoal; }
+    public function setSupportGoal(int $supportGoal): void { $this->supportGoal = max(1, $supportGoal); }
+    public function getNbSupports(): int { return $this->nbSupports; }
+    public function setNbSupports(int $nbSupports): void { $this->nbSupports = $nbSupports; }
+    public function isSupportedByMe(): bool { return $this->supportedByMe; }
+    public function setSupportedByMe(bool $supportedByMe): void { $this->supportedByMe = $supportedByMe; }
+    public function getSupportPercent(): int { return min(100, (int) round($this->nbSupports / max(1, $this->supportGoal) * 100)); }
+
     public static function fromArray(array $row): self
     {
         $c = new self();
@@ -42,6 +53,9 @@ class CampaignModel
         $c->setDateFin((string) ($row['date_fin'] ?? ''));
         $c->setCreatedAt((string) ($row['created_at'] ?? ''));
         $c->setNbEvents((int) ($row['nb_events'] ?? 0));
+        $c->setSupportGoal((int) ($row['support_goal'] ?? 100));
+        $c->setNbSupports((int) ($row['nb_supports'] ?? 0));
+        $c->setSupportedByMe(!empty($row['supported_by_me']));
         return $c;
     }
 }

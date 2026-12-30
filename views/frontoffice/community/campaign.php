@@ -1,23 +1,29 @@
-<?php $pageTitle = $campaign->getTitre(); $currentPage = 'events'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once FRONT_INC . 'head.php'; ?></head>
-<body id="top" class="">
-<?php require_once FRONT_INC . 'spinner.php'; require_once FRONT_INC . 'navbar.php'; ?>
-<main class="page">
-  <?php render_flashes(); ?>
-  <p class="hint"><a href="index.php?action=campaigns">← Toutes les campagnes</a></p>
-  <div class="panel">
-    <?php if ($campaign->getImage()): ?><img class="campaign-img" src="<?= e(upload_url($campaign->getImage())) ?>" alt=""><?php endif; ?>
-    <span class="badge cp-<?= e($campaign->getStatut()) ?>"><?= e(campaign_status_label($campaign->getStatut())) ?></span>
-    <h1><?= e($campaign->getTitre()) ?></h1>
-    <p class="hint"><?= e(fmt_date($campaign->getDateDebut())) ?> → <?= e(fmt_date($campaign->getDateFin())) ?></p>
-    <p><?= nl2br(e($campaign->getDescription() ?? '')) ?></p>
-  </div>
-  <h2>Événements de la campagne</h2>
-  <?php if (!$events): ?><p class="hint">Aucun événement pour le moment.</p><?php endif; ?>
-  <div class="grid-3"><?php foreach ($events as $e): require __DIR__ . '/_event_card.php'; endforeach; ?></div>
-</main>
-<?php require_once FRONT_INC . 'footer.php'; require_once FRONT_INC . 'scripts.php'; ?>
-</body>
-</html>
+<?php
+$pageTitle = $campaign->getTitre();
+$comTab = 'campaigns';
+require __DIR__ . '/_top.php';
+$c = $campaign;
+$supportFrom = 'page';
+$upcoming = array_values(array_filter($events, fn($e) => in_array(EventController::state($e), ['ouvert', 'complet'], true)));
+$others = array_values(array_filter($events, fn($e) => !in_array(EventController::state($e), ['ouvert', 'complet'], true)));
+?>
+<div class="st-one">
+  <article class="st-poster is-large p<?= $c->getId() % 4 ?> is-<?= e($c->getStatut()) ?>">
+    <?php if ($c->getImage()): ?><img src="<?= e(upload_url($c->getImage())) ?>" alt=""><?php endif; ?>
+    <h1><?= e($c->getTitre()) ?></h1>
+    <p class="st-dates"><strong><?= e(date('j F', strtotime($c->getDateDebut()))) ?> to <?= e(date('j F Y', strtotime($c->getDateFin()))) ?></strong><?= com_span($c) !== '' ? com_span($c) : e(campaign_status_label($c->getStatut())) ?></p>
+  </article>
+  <div><a class="or-link" href="index.php?action=campaigns">All the posters</a>
+    <div class="com-desc"><?= nl2br(e($c->getDescription() ?? '')) ?></div>
+    <?php require __DIR__ . '/_support.php'; ?>
+    <button type="button" class="or-link" data-share="<?= e($c->getTitre()) ?>" hidden>Share this campaign</button></div>
+</div>
+
+<h2 class="com-h2">Events of this campaign</h2>
+<?php if (!$upcoming): ?><p class="pl-small">No upcoming event in this campaign for now.</p><?php endif; ?>
+<div class="st-tickets"><?php foreach ($upcoming as $e): require __DIR__ . '/_event_card.php'; endforeach; ?></div>
+<?php if ($others): ?>
+  <h2 class="com-h2">Past or cancelled</h2>
+  <div class="st-tickets is-past"><?php foreach ($others as $e): require __DIR__ . '/_event_card.php'; endforeach; ?></div>
+<?php endif; ?>
+<?php require __DIR__ . '/_bottom.php'; ?>

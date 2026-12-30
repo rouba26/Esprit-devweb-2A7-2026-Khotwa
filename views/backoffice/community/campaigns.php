@@ -1,29 +1,12 @@
-<?php $pageTitle = 'Campagnes'; $currentPage = 'campaigns'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once BACK_INC . 'head.php'; ?></head>
-<body>
-<?php require_once BACK_INC . 'sidebar.php'; ?>
-<div class="card panel">
-  <div class="filters"><span class="hint"><?= count($campaigns) ?> campagne(s)</span><span class="spacer"></span>
-    <a class="btn btn-primary" href="index.php?action=admin_campaign_create">+ Ajouter</a></div>
-  <div class="table-wrap tbl-wrap"><table class="tbl">
-    <thead><tr><th>ID</th><th>Titre</th><th>Période</th><th>Statut</th><th>Événements</th><th>Actions</th></tr></thead><tbody>
-    <?php if (!$campaigns): ?><tr><td colspan="6" class="empty">Aucune campagne.</td></tr><?php endif; ?>
-    <?php foreach ($campaigns as $c): $cls = ['en_cours' => 'badge-on', 'planifiee' => 'badge-wait', 'terminee' => 'badge-off'][$c->getStatut()]; ?>
-      <tr><td><?= $c->getId() ?></td><td><?= e($c->getTitre()) ?></td>
-        <td><?= e(fmt_date($c->getDateDebut())) ?> → <?= e(fmt_date($c->getDateFin())) ?></td>
-        <td><span class="badge <?= $cls ?>"><?= e(campaign_status_label($c->getStatut())) ?></span></td>
-        <td><?= $c->getNbEvents() ?></td>
-        <td class="actions">
-          <a class="btn btn-sm" href="index.php?action=admin_events&amp;campaign=<?= $c->getId() ?>">Événements</a>
-          <a class="btn btn-sm" href="index.php?action=admin_campaign_edit&amp;id=<?= $c->getId() ?>">Modifier</a>
-          <form method="post" action="index.php?action=admin_campaign_delete" class="inline" data-confirm="Supprimer la campagne « <?= e($c->getTitre()) ?> » ?">
-            <?= csrf_field() ?><input type="hidden" name="id" value="<?= $c->getId() ?>">
-            <button class="btn btn-sm btn-danger" type="submit">Supprimer</button></form>
-        </td></tr>
-    <?php endforeach; ?></tbody></table></div>
-</div>
-<?php require_once BACK_INC . 'footer.php'; require_once BACK_INC . 'scripts.php'; ?>
-</body>
-</html>
+<?php /* Attend : $campaigns (CampaignModel[]) */
+ad_open('Campaigns', 'A campaign gathers events around one subject. Its state follows its dates.', [['Add a campaign', ad_url('admin_campaign_create'), 'go']]); $states = ['en_cours' => 'Ongoing', 'planifiee' => 'Planned', 'terminee' => 'Finished']; $tone = ['en_cours' => 'ok', 'planifiee' => 'wait', 'terminee' => 'info'];
+$st = ad_get('state', array_keys($states)); $rows = array_values(array_filter($campaigns, static fn($c) => $st === '' || $c->getStatut() === $st)); $rows = ad_search($rows, ad_get('q'), static fn($c) => $c->getTitre()); [$list, $page, $pages, $total] = ad_slice($rows); ?>
+<section class="box">
+  <?php ad_filter('admin_campaigns', ['q' => ['Title', null], 'state' => ['All states', $states]], $total, 'campaign', 'campaigns'); ?>
+  <?php if (!$list): ad_empty('No campaign matches'); else: ?>
+  <div class="tw"><table><thead><tr><th>Campaign</th><th>Dates</th><th>State</th><th>Events</th><th>Support</th><th>Actions</th></tr></thead><tbody>
+  <?php foreach ($list as $c): $id = $c->getId(); $n = $c->getTitre(); ?><tr><td><strong><?= e($n) ?></strong></td><td><?= ad_day($c->getDateDebut()) ?> to <?= ad_day($c->getDateFin()) ?></td><td><?= ad_tag($states[$c->getStatut()], $tone[$c->getStatut()]) ?></td><td><a href="<?= ad_url('admin_events', ['campaign' => $id]) ?>"><?= $c->getNbEvents() ?> <?= $c->getNbEvents() === 1 ? 'event' : 'events' ?></a></td><td class="num"><?= $c->getNbSupports() ?> of <?= $c->getSupportGoal() ?><span class="meter"><b style="width:<?= $c->getSupportPercent() ?>%"></b></span></td>
+    <td class="acts"><?= ad_edit('campaign', ['id' => $id], $n, 'Open') ?><?= ad_edit('admin_campaign_edit', ['id' => $id], $n) ?><?= ad_do('admin_campaign_delete', $id, 'Delete', ['about' => $n, 'danger' => true, 'confirm' => 'Delete the campaign “' . $n . '”? This cannot be undone.']) ?></td></tr><?php endforeach; ?>
+  </tbody></table></div><?php ad_pager($page, $pages); endif; ?>
+</section>
+<?php ad_close(); ?>

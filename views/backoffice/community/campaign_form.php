@@ -1,34 +1,14 @@
-<?php $editing = $campaign !== null; $pageTitle = $editing ? 'Modifier une campagne' : 'Ajouter une campagne'; $currentPage = 'campaigns'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once BACK_INC . 'head.php'; ?></head>
-<body>
-<?php require_once BACK_INC . 'sidebar.php'; ?>
-<?php $v = fn(string $k, string $g) => e($_POST[$k] ?? ($campaign ? ($campaign->$g() ?? '') : '')); ?>
-<div class="card panel form-card">
-  <?php render_errors($errors ?? []); ?>
-  <form method="post" enctype="multipart/form-data" action="index.php?action=<?= $editing ? 'admin_campaign_edit&amp;id=' . $campaign->getId() : 'admin_campaign_create' ?>" data-m6 novalidate>
-    <?= csrf_field() ?>
-    <label for="titre">Titre</label><input type="text" id="titre" name="titre" value="<?= $v('titre', 'getTitre') ?>" maxlength="150">
-    <label for="description">Description</label><textarea id="description" name="description" rows="4" maxlength="2000"><?= $v('description', 'getDescription') ?></textarea>
-    <div class="row2">
-      <div><label for="date_debut">Date de début</label><input type="date" id="date_debut" name="date_debut" value="<?= $v('date_debut', 'getDateDebut') ?>"></div>
-      <div><label for="date_fin">Date de fin</label><input type="date" id="date_fin" name="date_fin" value="<?= $v('date_fin', 'getDateFin') ?>"></div>
-    </div>
-    <label for="image">Image <small>(JPG, PNG, WEBP · 2 Mo max · optionnelle)</small></label>
-    <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
-    <?php if ($editing && $campaign->getImage()): ?>
-      <img src="<?= e(upload_url($campaign->getImage())) ?>" alt="" style="max-height:90px;margin-top:8px;border-radius:8px">
-      <label class="check"><input type="checkbox" name="remove_image" value="1"> Supprimer l'image</label>
-    <?php endif; ?>
-    <p class="hint">Le statut (planifiée / en cours / terminée) est calculé automatiquement selon les dates.</p>
-    <div class="form-actions">
-      <button class="btn btn-primary" type="submit"><?= $editing ? 'Enregistrer' : 'Créer' ?></button>
-      <a class="btn btn-ghost" href="index.php?action=admin_campaigns">Annuler</a>
-    </div>
-  </form>
-</div>
-<?php require_once BACK_INC . 'footer.php'; require_once BACK_INC . 'scripts.php'; ?>
-<script src="js/community.js"></script>
-</body>
-</html>
+<?php /* Attend : $campaign (null for a new one), $errors */
+ad_open($campaign ? 'Edit “' . $campaign->getTitre() . '”' : 'Add a campaign', 'Planned, ongoing or finished: the state follows the dates.', [], ['Campaigns', ad_url('admin_campaigns')]);
+$v = static fn(string $k, string $g): string => is_string($_POST[$k] ?? null) ? $_POST[$k] : ($campaign ? (string) $campaign->$g() : ''); ?>
+<div class="box fm"><?php render_errors($errors ?? []); ?>
+  <form method="post" enctype="multipart/form-data" data-m6 data-keep novalidate action="<?= $campaign ? ad_url('admin_campaign_edit', ['id' => $campaign->getId()]) : ad_url('admin_campaign_create') ?>"><?= csrf_field() ?>
+    <div><label for="titre">Title</label><input id="titre" name="titre" value="<?= e($v('titre', 'getTitre')) ?>" maxlength="150"></div>
+    <div><label for="description">Description</label><textarea id="description" name="description" rows="5" maxlength="2000"><?= e($v('description', 'getDescription')) ?></textarea></div>
+    <div class="g"><div><label for="date_debut">Starts on</label><input type="date" id="date_debut" name="date_debut" value="<?= e($v('date_debut', 'getDateDebut')) ?>"></div><div><label for="date_fin">Ends on</label><input type="date" id="date_fin" name="date_fin" value="<?= e($v('date_fin', 'getDateFin')) ?>"></div>
+      <div><label for="support_goal">Supporters hoped for</label><input inputmode="numeric" id="support_goal" name="support_goal" value="<?= e($v('support_goal', 'getSupportGoal') ?: '100') ?>" maxlength="6"></div></div>
+    <div><label for="image">Picture <small>optional; JPG, PNG or WEBP, 2 MB at most</small></label><input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp"></div>
+    <?php if ($campaign && $campaign->getImage()): ?><div><img src="<?= e(upload_url($campaign->getImage())) ?>" alt="Current picture" style="max-height:110px;border-radius:8px"><label class="ck"><input type="checkbox" name="remove_image" value="1"> Remove this picture</label></div><?php endif; ?>
+    <div class="fm-end"><button class="btn btn-go" type="submit"><?= $campaign ? 'Save' : 'Add the campaign' ?></button><a class="btn" href="<?= ad_url('admin_campaigns') ?>">Cancel</a></div>
+  </form></div>
+<?php ad_close(['js/community.js']); ?>

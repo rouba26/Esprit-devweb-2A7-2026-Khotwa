@@ -8,6 +8,7 @@ class EventModel
     private ?string $description = null;
     private string $dateEvent = '';
     private string $heure = '00:00:00';
+    private string $format = 'in_person';   // in_person | online
     private string $lieu = '';
     private ?string $ville = null;
     private int $capacite = 1;
@@ -30,6 +31,9 @@ class EventModel
     public function setDateEvent(string $dateEvent): void { $this->dateEvent = $dateEvent; }
     public function getHeure(): string { return $this->heure; }
     public function setHeure(string $heure): void { $this->heure = $heure; }
+    public function getFormat(): string { return $this->format; }
+    public function setFormat(string $format): void { $this->format = $format === 'online' ? 'online' : 'in_person'; }
+    public function isOnline(): bool { return $this->format === 'online'; }
     public function getLieu(): string { return $this->lieu; }
     public function setLieu(string $lieu): void { $this->lieu = $lieu; }
     public function getVille(): ?string { return $this->ville; }
@@ -58,6 +62,7 @@ class EventModel
         $e->setDescription(isset($row['description']) ? (string) $row['description'] : null);
         $e->setDateEvent((string) ($row['date_event'] ?? ''));
         $e->setHeure((string) ($row['heure'] ?? '00:00:00'));
+        $e->setFormat((string) ($row['format'] ?? 'in_person'));
         $e->setLieu((string) ($row['lieu'] ?? ''));
         $e->setVille(isset($row['ville']) ? (string) $row['ville'] : null);
         $e->setCapacite((int) ($row['capacite'] ?? 1));
