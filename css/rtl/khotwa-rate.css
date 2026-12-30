@@ -1,0 +1,28 @@
+/* made by tools/rtl.mjs from css/khotwa-rate.css, do not edit */
+/* Rating card at the end of the page: five steps to climb */
+.kr{position:fixed;z-index:60;left:clamp(1rem,3vw,2.5rem);bottom:clamp(1rem,3vw,2.5rem);width:min(340px,calc(100vw - 2rem));box-sizing:border-box;padding:1.35rem 1.5rem 1.2rem;border-radius:16px;background:#FFFEF8;color:var(--navy,#002345);box-shadow:0 24px 60px -18px rgba(0,8,18,.75);transform:translateY(calc(100% + 3rem));visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.kr[hidden]{display:none}
+.kr.on{transform:none;visibility:visible;transition-delay:0s}
+.kr h2{margin:0;padding-left:2.2rem;font:600 1.2rem/1.25 var(--f-head);letter-spacing:0;color:inherit}
+.kr p{margin:0;color:inherit}
+.kr-x{position:absolute;left:.45rem;top:.45rem;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#4B6070;font-size:1rem;cursor:pointer}
+.kr-x:hover{color:var(--navy,#002345);background:#EDF2F1}
+.kr-steps{position:relative;display:flex;align-items:flex-end;height:148px;margin-top:.2rem;border-bottom:3px solid var(--navy,#002345)}
+.kr-steps button{flex:1;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kr-steps span{display:grid;place-items:end center;width:100%;height:var(--h);box-sizing:border-box;padding-bottom:.4rem;background:#DDE8E7;font:600 .95rem var(--f-head);color:var(--navy,#002345);transition:background-color .2s}
+.kr-steps button:nth-child(1){--h:32px}.kr-steps button:nth-child(2){--h:50px}.kr-steps button:nth-child(3){--h:68px}.kr-steps button:nth-child(4){--h:86px}.kr-steps button:nth-child(5){--h:104px}
+.kr-steps button:first-child span{border-top-right-radius:6px}.kr-steps button:nth-child(5) span{border-top-left-radius:6px}
+.kr-steps .up span{background:#FE8D12}
+.kr-steps button:focus-visible,.kr-again:focus-visible,.kr-x:focus-visible{outline:3px solid #00777A;outline-offset:2px;border-radius:6px}.kr-flag{position:absolute;left:0;bottom:0;width:24px;height:34px;pointer-events:none;opacity:0;transform:translate(var(--x,0),var(--y,0));transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .2s}.kr-steps.set .kr-flag{opacity:1}
+.kr .kr-word{margin-top:.8rem;min-height:1.5em;font:500 1rem/1.5 var(--f-head)}
+.kr .kr-note{font-size:.85rem;color:#4B6070}
+.kr-ok,.kr-again{display:none}
+.kr.is-done .kr-ok{display:block;width:40px;height:40px;margin-bottom:.6rem;animation:kr-ok .5s cubic-bezier(.3,1.5,.5,1)}
+.kr.is-done .kr-steps{pointer-events:none;height:112px}
+.kr.is-done .kr-steps button{--k:.7}.kr.is-done .kr-steps span{height:calc(var(--h)*var(--k))}
+.kr.is-done .kr-note{display:none}
+.kr.is-done .kr-again{display:inline-block;min-height:44px;padding:0;border:0;background:none;font:500 .95rem var(--f-body,inherit);color:#00666A;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kr-again:hover{color:var(--navy,#002345)}
+@keyframes kr-ok{from{transform:scale(0)}}
+@media(max-width:600px){.kr{left:1rem;right:1rem;width:auto;bottom:calc(1rem + env(safe-area-inset-bottom))}.kr-steps{height:140px}}
+@media(prefers-reduced-motion:reduce){.kr,.kr-flag,.kr-steps span{transition:none}.kr.is-done .kr-ok{animation:none}}

@@ -1,0 +1,30 @@
+# Start:  docker compose up -d --build        Stop:  docker compose down
+services:
+  ollama:                       # runs the model; not reachable from outside Docker
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+  model:                        # downloads the model once, then stops
+    image: ollama/ollama:latest
+    depends_on: [ollama]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "sleep 5 && ollama pull ${QWEN_MODEL:-qwen2.5:3b}"]
+    restart: "no"
+
+  ai:
+    build: ./ai_service
+    depends_on: [ollama]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      QWEN_MODEL: ${QWEN_MODEL:-qwen2.5:3b}
+    ports:
+      - "127.0.0.1:8001:8001"   # only this computer
+    volumes:
+      - ./storage:/app/storage:ro   # the shared token written by PHP
+    restart: unless-stopped
+
+volumes:
+  ollama_models:

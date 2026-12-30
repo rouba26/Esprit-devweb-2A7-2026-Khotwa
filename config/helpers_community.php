@@ -5,8 +5,8 @@ declare(strict_types=1);
  * Fichier separe pour ne pas creer de conflit Git sur config/helpers.php.
  */
 
-const MONTHS_FR = ['01' => 'Janvier', '02' => 'Février', '03' => 'Mars', '04' => 'Avril', '05' => 'Mai', '06' => 'Juin',
-                   '07' => 'Juillet', '08' => 'Août', '09' => 'Septembre', '10' => 'Octobre', '11' => 'Novembre', '12' => 'Décembre'];
+const MONTHS_FR = ['01' => 'January', '02' => 'February', '03' => 'March', '04' => 'April', '05' => 'May', '06' => 'June',
+                   '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December'];
 
 /** Charge une vue ; pour le backoffice, ajoute le compteur de pros en attente (sidebar). */
 function render_view(string $view, array $data = []): void
@@ -35,7 +35,7 @@ function fmt_date(?string $d): string { return $d ? date('d/m/Y', strtotime($d))
 function require_csrf_post(string $backTo, array $params = []): void
 {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !UserController::checkCsrf()) {
-        flash('error', 'Requête invalide ou jeton de sécurité expiré.');
+        flash('error', 'Invalid request or expired security token.');
         redirect($backTo, $params);
     }
 }
@@ -70,13 +70,13 @@ function log_mail(string $to, string $subject, string $body): void
 function upload_image(array $file, ?string $old = null): array
 {
     if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) { return [null, null]; }
-    if ($file['error'] !== UPLOAD_ERR_OK) { return [null, "Échec de l'envoi de l'image."]; }
-    if ($file['size'] > 2 * 1024 * 1024) { return [null, 'Image trop lourde (2 Mo maximum).']; }
+    if ($file['error'] !== UPLOAD_ERR_OK) { return [null, 'The image could not be uploaded.']; }
+    if ($file['size'] > 2 * 1024 * 1024) { return [null, 'Image too large (2 MB maximum).']; }
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
     $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
-    if (!$ext || !@getimagesize($file['tmp_name'])) { return [null, 'Image invalide (JPG, PNG ou WEBP uniquement).']; }
+    if (!$ext || !@getimagesize($file['tmp_name'])) { return [null, 'Invalid image (JPG, PNG or WEBP only).']; }
     $name = bin2hex(random_bytes(16)) . '.' . $ext;
-    if (!move_uploaded_file($file['tmp_name'], __DIR__ . '/../img/uploads/' . $name)) { return [null, "Impossible d'enregistrer l'image."]; }
+    if (!move_uploaded_file($file['tmp_name'], __DIR__ . '/../img/uploads/' . $name)) { return [null, 'The image could not be saved.']; }
     delete_image($old);
     return [$name, null];
 }
@@ -93,10 +93,10 @@ function upload_url(?string $name): string { return $name ? 'img/uploads/' . raw
 
 function campaign_status_label(string $s): string
 {
-    return ['planifiee' => 'Planifiée', 'en_cours' => 'En cours', 'terminee' => 'Terminée'][$s] ?? $s;
+    return ['planifiee' => 'Planned', 'en_cours' => 'Ongoing', 'terminee' => 'Finished'][$s] ?? $s;
 }
 
 function event_state_label(string $s): string
 {
-    return ['ouvert' => 'Inscriptions ouvertes', 'complet' => 'Complet', 'annule' => 'Annulé', 'passe' => 'Terminé'][$s] ?? $s;
+    return ['ouvert' => 'Registration open', 'complet' => 'Full', 'annule' => 'Cancelled', 'passe' => 'Finished'][$s] ?? $s;
 }

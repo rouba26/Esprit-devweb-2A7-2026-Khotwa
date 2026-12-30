@@ -1,0 +1,239 @@
+/* made by tools/rtl.mjs from css/mes-mots.css, do not edit */
+/* M4 · Feature 1: Mes Mots */
+.mm-wrap {
+  max-width: 780px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem;
+}
+
+.mm-head {
+  margin-bottom: 1.5rem;
+}
+
+.mm-head h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+}
+
+.mm-head p {
+  margin: 0;
+  opacity: 0.88;
+  line-height: 1.55;
+}
+
+.mm-card {
+  background: rgba(255, 252, 246, 0.94);
+  color: #1f2b2e;
+  border: 1px solid rgba(10, 111, 120, 0.16);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 10px 28px rgba(10, 34, 40, 0.08);
+}
+
+.mm-card h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.2rem;
+}
+
+.mm-choices {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.mm-choices legend {
+  width: 100%;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.mm-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.95rem;
+  border: 1.5px solid rgba(10, 111, 120, 0.28);
+  border-radius: 999px;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.mm-choice:has(input:checked) {
+  border-color: #0a6f78;
+  background: rgba(10, 111, 120, 0.1);
+  font-weight: 600;
+}
+
+.mm-privacy {
+  background: rgba(10, 111, 120, 0.06);
+  border-right: 3px solid #0a6f78;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin: 1rem 0 1.25rem;
+}
+
+.mm-privacy p {
+  margin: 0 0 0.6rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.mm-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-size: 0.93rem;
+}
+
+.mm-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #466166;
+}
+
+.mm-question {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.mm-card textarea {
+  width: 100%;
+  border: 1.5px solid rgba(10, 111, 120, 0.25);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  background: #fff;
+  color: #1f2b2e;
+}
+
+.mm-card textarea:focus {
+  outline: 2px solid #0a6f78;
+  outline-offset: 1px;
+}
+
+.mm-field {
+  margin-bottom: 0.9rem;
+}
+
+.mm-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.mm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.mm-rewrites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.92rem;
+}
+
+.mm-btn-soft {
+  background: #eef5f5;
+  color: #0a5860;
+  border: 1px solid rgba(10, 111, 120, 0.24);
+}
+
+.mm-btn-danger {
+  background: #fff2f2;
+  color: #a12020;
+  border: 1px solid rgba(161, 32, 32, 0.25);
+}
+
+.mm-link {
+  background: none;
+  border: 0;
+  color: #0a6f78;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.mm-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: #4c6266;
+}
+
+.mm-sos-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.6rem 0 0;
+}
+
+.mm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mm-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(10, 111, 120, 0.14);
+}
+
+.mm-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.mm-list small {
+  margin-right: 0.5rem;
+  color: #5a7074;
+}
+
+.mm-list p {
+  margin: 0.25rem 0 0;
+  color: #3a4c50;
+  font-size: 0.93rem;
+}
+
+.mm-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mm-letter-text {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 1.02rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid rgba(10, 111, 120, 0.15);
+}
+
+.mm-status {
+  margin-bottom: 1rem;
+}

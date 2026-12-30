@@ -1,0 +1,43 @@
+/* The help in the corner: the little light, then its window. */
+.kc-open{position:fixed;z-index:58;right:clamp(.8rem,2vw,1.75rem);bottom:clamp(.8rem,2vw,1.4rem);padding:0;border:0;border-radius:18px;background:none;color:#FFF3D3;font:500 1rem/1.3 var(--f-head);cursor:pointer;transition:opacity .25s,visibility .25s}
+.kc-open img{display:block;width:66px;height:auto;filter:drop-shadow(0 4px 6px rgba(80,40,0,.35))}
+/* the question is only asked on a first visit (js/khotwa-help-ui.js) */
+.kc-open span{position:absolute;right:calc(100% + 4px);bottom:30px;white-space:nowrap;opacity:0;visibility:hidden;padding:.5rem .95rem;background:#0F2347;border-radius:16px 16px 4px 16px;box-shadow:0 4px 10px -3px rgba(0,20,45,.5);transition:opacity .25s,visibility .25s}
+.kc-open.is-asking span{opacity:1;visibility:visible}
+/* it breathes: a slow breath in, a longer one out, the feet stay on the ground */
+.kc-open img,.kc-h img{transform-origin:50% 100%;animation:kc-breathe 4.6s ease-in-out infinite}
+@keyframes kc-breathe{0%,100%{transform:scale(1)}42%{transform:scale(1.045,1.07)}52%{transform:scale(1.045,1.07)}}
+.kc-open[hidden],.kc[hidden]{display:none}
+.kc-open.is-high{bottom:5.2rem}
+/* it steps aside: the island, the rating card, a window already open */
+.kc-open.is-aside,.kc-open.is-aside span,body:has(.kr.on) .kc-open,body:has(.kr.on) .kc-open span,body:has(.modal.open) .kc-open,body:has(.modal.open) .kc-open span{opacity:0;visibility:hidden}
+body:has(.kc:not([hidden])) .kr{visibility:hidden}
+
+.kc{position:fixed;z-index:70;right:clamp(.8rem,2vw,1.75rem);bottom:clamp(.8rem,2vw,1.4rem);display:flex;flex-direction:column;width:380px;height:min(640px,calc(100dvh - 2.8rem));background:#FFFDF6;color:var(--ink);border-radius:22px;box-shadow:0 18px 40px -14px rgba(0,25,50,.55);font:400 1rem/1.5 var(--f-body);text-align:left}
+.kc *{box-sizing:border-box}.kc p{margin:0}
+.kc-h{position:relative;flex:none;min-height:104px;padding:20px 56px 14px 124px;background:#0F2347;color:#FFF3D3;border-radius:22px 22px 0 0}
+.kc-h h2{margin:0;color:inherit;font:560 1.12rem/1.3 var(--f-head);letter-spacing:0}.kc-h p{color:#D5DFF5;font-size:.94rem}
+.kc-h img{position:absolute;z-index:1;left:24px;bottom:-14px;width:84px;height:auto;filter:drop-shadow(0 0 18px rgba(255,170,70,.6))}
+.kc-x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:400 1.5rem/1 var(--f-body);cursor:pointer}.kc-x:hover{background:rgba(255,255,255,.12)}
+.kc-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:15px;padding:13px 20px 6px;scrollbar-width:thin;scrollbar-color:#C9B98F #0000}
+.kc-log>*{margin-bottom:1rem!important}
+.kc-q{width:fit-content;max-width:86%;margin-left:auto!important;padding:.5rem .9rem;background:var(--teal-mist);border-radius:16px 16px 4px 16px;overflow-wrap:anywhere}
+.kc-a{text-align:start}.kc-go{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem!important}
+.kc-go a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem 1rem;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--amber);color:var(--navy);font-weight:560;text-decoration:none}.kc-go a:first-child{background:var(--amber)}.kc-go a:hover{background:var(--amber-soft)}
+.kc-a.is-sos{padding:.9rem 1rem;background:#FFE9DD;border-radius:14px}.kc-a.is-sos .kc-go a[href="tel:190"]{background:#A62A08;box-shadow:none;color:#fff}
+.kc-note{margin-top:.55rem!important;color:var(--muted);font-size:.92rem}.kc-note a{color:#A62A08;font-weight:600}
+.kc-more{text-align:start}.kc-more button{display:block;min-height:40px;padding:.3rem 0;border:0;background:none;color:var(--gold-ink);font:inherit;text-align:start;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.kc-more button:hover{color:var(--navy)}
+.kc-f{flex:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:10px 20px 12px;border-top:1px solid #E9E2D0}
+.kc-f input{flex:1;min-width:0;width:auto;height:46px;margin:0;padding:0 1rem;border:1.5px solid #8FA3B1;border-radius:99px;background:#fff;color:var(--ink);font:inherit}
+.kc-f button{min-height:46px;padding:0 1.15rem;border:0;border-radius:99px;background:var(--navy);color:#fff;font:560 1rem var(--f-head);cursor:pointer}.kc-f button:hover{background:#0B3A66}
+.kc-f p{flex:1 0 100%;color:var(--muted);font-size:.86rem}
+.kc-sos{flex:none;padding:.35rem 20px;background:#FFE9DD;border-radius:0 0 22px 22px;font-size:.98rem}.kc-sos a{display:inline-block;padding:.45rem .3rem;color:#A62A08;font-weight:600}
+.kc :focus-visible,.kc-open:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+@media(max-width:620px){
+  .kc{left:.5rem;right:.5rem;bottom:.5rem;width:auto;height:min(660px,calc(100dvh - 1rem))}
+  .kc-open img{width:56px}.kc-open span{bottom:24px;padding:.4rem .8rem;font-size:.95rem}.kc-open:is(.is-small,.is-high) span{opacity:0;visibility:hidden}.kc-open.is-high{bottom:.15rem}.kc-open.is-high img{width:50px}
+  body:has(.kh-dock.show) .kc-open{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.kc-open,.kc-open span{transition:none}.kc-open img,.kc-h img{animation:none}}
+@media print{.kc,.kc-open{display:none}}

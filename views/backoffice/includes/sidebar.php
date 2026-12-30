@@ -1,40 +1,23 @@
-<?php
- 
-$currentPage = $currentPage ?? 'dashboard';
-$on = fn(string $p): string => $currentPage === $p ? 'active' : '';
-?>
-<div class="admin-wrapper">
-  <aside class="sidebar sb" id="sidebar">
-    <a class="brand" href="index.php?action=admin"><img src="img/logo.svg" alt="" width="28" height="28"> Khotwa <small>Admin</small></a>
-    <nav>
-      <a class="<?= $on('dashboard') ?>" href="index.php?action=admin">▦ Dashboard</a>
-      <a class="<?= $on('users') ?>" href="index.php?action=admin_users">☺ Utilisateurs</a>
-      <a class="<?= $on('pros') ?>" href="index.php?action=admin_pros">✚ Professionnels
-        <?php if (!empty($pendingPros)): ?><span class="pill"><?= (int) $pendingPros ?></span><?php endif; ?></a>
-      <a class="<?= $on('logs') ?>" href="index.php?action=admin_logs">☰ Journal d'activité</a>
-      <div class="nav-title">Modules à venir</div>
-      <a class="soon" href="#">M1 · Smart Orientation</a>
-      <a class="soon" href="#">M2 · Medical Network</a>
-      <a class="soon" href="#">M3 · Recovery Journey</a>
-      <a class="soon" href="#">M4 · Emotional Support</a>
-      <a class="soon" href="#">M5 · Prevention &amp; Edu</a>
-      <div class="nav-title">M6 · Awareness</div>
-      <a class="<?= $on('campaigns') ?>" href="index.php?action=admin_campaigns">Campagnes</a>
-      <a class="<?= $on('events') ?>" href="index.php?action=admin_events">Événements</a>
-      <div class="nav-title">Navigation</div>
-      <a href="index.php?action=home">↗ Voir le site</a>
-    </nav>
-    <div class="sidebar-footer">
-      <div class="who"><?= e($_SESSION['username'] ?? '') ?></div>
-      <div class="role-tag">Administrateur</div>
-      <a class="logout" href="index.php?action=logout">Déconnexion</a>
-    </div>
-  </aside>
-  <div class="main adm-main">
-    <div class="topbar top">
-      <button class="menu-btn tog" type="button" data-sidebar-toggle aria-label="Menu">☰</button>
-      <h1><?= e($pageTitle ?? 'Dashboard') ?></h1>
-      <span class="env-tag">BACKOFFICE</span>
-    </div>
-    <div class="content adm-content">
-      <?php render_flashes(); ?>
+<?php /* Menu of the back office. The list itself is ad_nav() in config/helpers_admin.php. */
+$adLink = static function (string $k, array $s) use ($adKey, $adWait): void {
+    $n = 0; foreach ($s[3] as $a => $p) { $n += $adWait[$a] ?? 0; }
+    echo '<li><a href="' . ad_url(array_key_first($s[3])) . '"' . ($k === $adKey ? ' aria-current="true"' : '') . '>' . ad_icon($s[1]) . '<span>' . e($s[0]) . '</span>' . ($n ? '<b class="cnt">' . $n . '<span class="sr"> waiting</span></b>' : '') . '</a></li>';
+}; ?>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="khRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#01495C"/><stop offset="1" stop-color="#009E9F"/></linearGradient><linearGradient id="khRing2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00B7B8"/><stop offset="1" stop-color="#009E9F"/></linearGradient></defs></svg>
+<div class="mb"><button type="button" class="mb-btn" data-menu aria-expanded="false" aria-controls="side"><span class="sr">Menu</span><i></i></button>
+  <a class="brand" href="<?= ad_url('admin') ?>"><svg viewBox="480 100 590 510" aria-hidden="true" focusable="false"><?php include FRONT_INC . 'khotwa_mark.php'; ?></svg><span>KHOTWA</span></a></div>
+<aside class="side" id="side">
+  <a class="brand" href="<?= ad_url('admin') ?>"><svg viewBox="480 100 590 510" aria-hidden="true" focusable="false"><?php include FRONT_INC . 'khotwa_mark.php'; ?></svg><span>KHOTWA<small>Back office</small></span></a>
+  <nav aria-label="Back office">
+    <ul><?php foreach ($adNav as $k => $s) { if (!$s[2]) { $adLink($k, $s); } } ?></ul>
+    <h2>Modules</h2>
+    <ul><?php foreach ($adNav as $k => $s) { if ($s[2]) { $adLink($k, $s); } } ?></ul>
+  </nav>
+  <div class="side-end">
+    <?= lang_buttons('side-lang') ?>
+    <a href="index.php?action=home"><?= ad_icon('out') ?><span>See the site</span></a>
+    <a href="index.php?action=logout"><?= ad_icon('leave') ?><span>Log out <small><?= e(get_value($_SESSION, 'username')) ?></small></span></a>
+  </div>
+</aside>
+<div class="veil" data-menu-close></div>

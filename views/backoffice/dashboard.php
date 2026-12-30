@@ -1,30 +1,33 @@
-<?php $pageTitle = 'Dashboard'; $currentPage = 'dashboard'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once BACK_INC . 'head.php'; ?></head>
-<body>
-<?php require_once BACK_INC . 'sidebar.php'; ?>
-<?php $maxM = max(1, max($stats['months'])); $maxD = max(1, max($stats['days'])); ?>
-<div class="stats-grid">
-  <div class="stat-card stat"><div class="label">Comptes</div><div class="value"><?= (int) $stats['total'] ?></div></div>
-  <div class="stat-card stat"><div class="label">Utilisateurs</div><div class="value accent"><?= (int) $stats['byRole']['user'] ?></div></div>
-  <div class="stat-card stat"><div class="label">Professionnels</div><div class="value green"><?= (int) $stats['byRole']['professional'] ?></div></div>
-  <div class="stat-card stat"><div class="label">Administrateurs</div><div class="value red"><?= (int) $stats['byRole']['admin'] ?></div></div>
-  <a class="stat-card stat link" href="index.php?action=admin_pros"><div class="label">Pros à valider</div><div class="value gold"><?= (int) $stats['pending'] ?></div></a>
-  <a class="stat-card stat link" href="index.php?action=admin_users&amp;etat=bloque"><div class="label">Comptes bloqués</div><div class="value"><?= (int) $stats['bloques'] ?></div></a>
-  <a class="stat-card stat link" href="index.php?action=admin_logs&amp;type=login_failed"><div class="label">Échecs de connexion (24 h)</div><div class="value"><?= (int) $stats['echecs24'] ?></div></a>
+<?php /* Attend : $stats (accounts), $over (OverviewModel) */
+ad_open('Dashboard', 'What needs you today, then one line for each module.');
+$wait = ad_waiting(); $todo = [];
+$say = static function (int $n, string $one, string $many, string $why, string $link, string $do) use (&$todo) { if ($n > 0) { $todo[] = [$n, $n === 1 ? $one : $many, $why, $link, $do]; } };
+$say($wait['admin_pros'], 'professional waits for approval', 'professionals wait for approval', 'They cannot receive appointments before that.', ad_url('admin_pros'), 'Check');
+$say($wait['admin_support_moderation'], 'message was reported', 'messages were reported', 'Members asked the team to read them.', ad_url('admin_support_moderation', ['statut' => 'signale']), 'Read');
+$say($wait['admin_lessons'], 'lesson is a draft', 'lessons are drafts', 'Members see a lesson once you publish it.', ad_url('admin_lessons', ['statut' => 'brouillon']), 'Review');
+$say($over['unanswered'], 'appointment request has no answer yet', 'appointment requests have no answer yet', 'The professional answers it; you can cancel it if needed.', ad_url('admin_appointments', ['statut' => 'en_attente']), 'See');
+$say((int) $stats['echecs24'], 'failed login since yesterday', 'failed logins since yesterday', 'Many at once can mean someone is guessing passwords.', ad_url('admin_logs', ['type' => 'login_failed']), 'See'); ?>
+<div class="two">
+  <section class="box"><h2>To do</h2>
+    <?php if (!$todo): ?><p class="hint">Nothing is waiting for you.</p><?php else: ?>
+    <ul class="todo"><?php foreach ($todo as [$n, $text, $why, $link, $do]): ?><li><b><?= $n ?></b><p><?= e($text) ?><small><?= e($why) ?></small></p><a class="do" href="<?= $link ?>"><?= e($do) ?><span class="sr"> <?= e($text) ?></span></a></li><?php endforeach; ?></ul><?php endif; ?>
+  </section>
+  <section class="box"><div class="box-h"><h2>Site rating</h2><a class="do" href="<?= ad_url('admin_ratings') ?>">All ratings</a></div>
+    <?php if ($over['rating']['avg'] === null): ?><p class="hint">No rating yet. Members can rate the site at the bottom of a page.</p>
+    <?php else: ?><p class="rate"><b><?= ad_num($over['rating']['avg']) ?></b> out of 5, from <?= $over['rating']['n'] ?> <?= $over['rating']['n'] === 1 ? 'rating' : 'ratings' ?></p><?php endif; ?>
+  </section>
 </div>
-<div class="two-col">
-  <div class="card panel"><h2>Inscriptions · 6 derniers mois</h2>
-    <div class="bars"><?php foreach ($stats['months'] as $m => $c): ?>
-      <div class="bar"><span class="num"><?= $c ?></span><i style="height:<?= round($c / $maxM * 100) ?>%"></i><span class="lbl"><?= e(substr($m, 5)) ?>/<?= e(substr($m, 2, 2)) ?></span></div>
-    <?php endforeach; ?></div></div>
-  <div class="card panel"><h2>Connexions · 7 derniers jours</h2>
-    <div class="bars alt"><?php foreach ($stats['days'] as $d => $c): ?>
-      <div class="bar"><span class="num"><?= $c ?></span><i style="height:<?= round($c / $maxD * 100) ?>%"></i><span class="lbl"><?= e(substr($d, 8)) ?>/<?= e(substr($d, 5, 2)) ?></span></div>
-    <?php endforeach; ?></div></div>
+<section class="box"><h2>Modules</h2>
+  <ul class="mods"><?php foreach (ad_nav() as $key => $s): if (!$s[2]) { continue; } $first = array_key_first($s[3]); ?>
+    <li><?= ad_icon($s[1]) ?><h3><a href="<?= ad_url($first) ?>"><?= e($s[0]) ?></a></h3>
+      <p><?= implode(', ', array_map(static fn($f) => '<b>' . $f[0] . '</b> ' . e($f[0] === 1 ? $f[1] : $f[2]), $over['modules'][$key])) ?></p>
+      <div class="acts"><?php foreach ($s[3] as $act => $tab): if ($act === $first) { continue; } ?><a class="do" href="<?= ad_url($act) ?>"><?= e($tab[0]) ?></a><?php endforeach; ?></div></li>
+  <?php endforeach; ?></ul>
+</section>
+<?php ad_nums([['Accounts', (int) $stats['total'], ad_url('admin_users')], ['Members', (int) $stats['byRole']['user'], ad_url('admin_users', ['role' => 'user'])], ['Professionals', (int) $stats['byRole']['professional'], ad_url('admin_users', ['role' => 'professional'])],
+    ['Administrators', (int) $stats['byRole']['admin'], ad_url('admin_users', ['role' => 'admin'])], ['Blocked', (int) $stats['bloques'], ad_url('admin_users', ['etat' => 'bloque'])]]); ?>
+<div class="two">
+  <section class="box"><h2>New accounts, last 6 months</h2><?php ad_cols(ad_months($stats['months']), 'new accounts'); ?></section>
+  <section class="box"><h2>Logins, last 7 days</h2><?php $days = []; foreach ($stats['days'] as $d => $c) { $days[date('D j', strtotime($d))] = (int) $c; } ad_cols($days, 'logins'); ?></section>
 </div>
-<p class="hint">Les statistiques sont agrégées et anonymisées : aucune donnée de santé personnelle n'est affichée ici.</p>
-<?php require_once BACK_INC . 'footer.php'; require_once BACK_INC . 'scripts.php'; ?>
-</body>
-</html>
+<?php ad_close(); ?>

@@ -1,0 +1,18 @@
+{
+  "name": "khotwa-light",
+  "private": true,
+  "type": "module",
+  "description": "Source of the home page hero, 'The light you carry'. Builds js/khotwa-light.js.",
+  "scripts": {
+    "build": "esbuild src/light.js --bundle --minify --format=iife --target=es2020 --legal-comments=none \"--banner:js=/* KHOTWA, The light you carry. Source: tools/3d/src. Contains three.js 0.187 (c) 2010-2026 three.js authors, MIT License, https://github.com/mrdoob/three.js/blob/dev/LICENSE */\" --outfile=../../js/khotwa-light.js",
+    "shots": "node test/shot.mjs 1500 856 high 0,.24,.46,.66,.86,1 test/out/a",
+    "stills": "node test/still.mjs",
+    "world": "esbuild world/ui.js --bundle --minify --format=iife --target=es2020 --legal-comments=none \"--banner:js=/* KHOTWA, My world. Source: tools/3d/world. Contains three.js 0.187 (c) 2010-2026 three.js authors, MIT License, https://github.com/mrdoob/three.js/blob/dev/LICENSE */\" --outfile=../../js/khotwa-world.js",
+    "companion": "esbuild companion/ui.js --bundle --minify --format=iife --target=es2020 --legal-comments=none \"--banner:js=/* KHOTWA, My little light. Source: tools/3d/companion. Contains three.js 0.187 (c) 2010-2026 three.js authors, MIT License, https://github.com/mrdoob/three.js/blob/dev/LICENSE */\" --outfile=../../js/khotwa-companion.js",
+    "escape": "esbuild calm/ui.js --bundle --minify --format=iife --target=es2020 --legal-comments=none \"--banner:js=/* KHOTWA, Ten minute escape. Source: tools/3d/calm. Contains three.js 0.187 (c) 2010-2026 three.js authors, MIT License, https://github.com/mrdoob/three.js/blob/dev/LICENSE */\" --outfile=../../js/khotwa-escape.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "three": "^0.187.0"
+  }
+}

@@ -1,32 +1,25 @@
-<?php $pageTitle = 'Validation des professionnels'; $currentPage = 'pros'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once BACK_INC . 'head.php'; ?></head>
-<body>
-<?php require_once BACK_INC . 'sidebar.php'; ?>
-<p class="hint"><?= count($pending) ?> demande(s) en attente · <?= (int) $validated ?> professionnel(s) déjà validé(s).
-Vérifie le numéro d'ordre / diplôme avant de valider : seuls les profils validés pourront apparaître dans l'annuaire (module M2).</p>
-<?php if (!$pending): ?><div class="card panel empty">Aucune demande en attente 🎉</div><?php endif; ?>
-<div class="card panels">
-<?php foreach ($pending as $p): ?>
-  <div class="card panel pro-card">
-    <h2><?= e($p->getUsername()) ?> <small><?= e($p->getEmail()) ?></small></h2>
-    <table class="info">
-      <tr><th>Spécialité</th><td><?= e($p->getSpecialite()) ?></td></tr>
-      <tr><th>Ville</th><td><?= e($p->getVille()) ?></td></tr>
-      <tr><th>Téléphone</th><td><?= e($p->getTelephone()) ?></td></tr>
-      <tr><th>N° d'ordre</th><td><b><?= e($p->getNumeroOrdre()) ?></b></td></tr>
-      <tr><th>Présentation</th><td><?= nl2br(e($p->getDescription() ?? '—')) ?></td></tr>
-      <tr><th>Demande du</th><td><?= e($p->getCreatedAt()) ?></td></tr>
-    </table>
-    <form method="post" action="index.php?action=admin_pro_decision" class="decision">
-      <?= csrf_field() ?><input type="hidden" name="id" value="<?= $p->getId() ?>">
-      <button class="btn btn-primary" name="decision" value="valider" type="submit">✓ Valider</button>
-      <button class="btn btn-danger" name="decision" value="refuser" type="submit" data-confirm-btn="Refuser et supprimer cette demande ?">✕ Refuser</button>
-    </form>
-  </div>
-<?php endforeach; ?>
-</div>
-<?php require_once BACK_INC . 'footer.php'; require_once BACK_INC . 'scripts.php'; ?>
-</body>
-</html>
+<?php /* Attend : $pending (UserModel[]), $approved (rows) */
+ad_open('Professionals', 'Check the registration or diploma number before you approve. Only approved professionals appear in the Medical Network.', [['Add a professional', ad_url('admin_user_create')]]);
+$rows = ad_search($approved, ad_get('q'), static fn($r) => $r['username'] . ' ' . $r['ville'] . ' ' . speciality_label($r['specialite'])); $spec = ad_get('spec');
+if ($spec !== '') { $rows = array_values(array_filter($rows, static fn($r) => $r['specialite'] === $spec)); }
+[$list, $page, $pages, $total] = ad_slice($rows); $specs = []; foreach (array_unique(array_column($approved, 'specialite')) as $s) { if ($s) { $specs[$s] = speciality_label($s); } } ?>
+<?php if ($pending): ?>
+<div class="pros"><?php foreach ($pending as $p): ?>
+  <section class="box"><div class="person"><img src="<?= e(avatar_url($p->getPhoto())) ?>" alt=""><h2><?= e($p->getUsername()) ?></h2></div>
+    <dl class="facts"><dt>Number</dt><dd><strong><?= e((string) $p->getNumeroOrdre()) ?></strong></dd><dt>Specialty</dt><dd><?= e(speciality_label($p->getSpecialite())) ?></dd><dt>City</dt><dd><?= e((string) $p->getVille()) ?></dd><dt>Phone</dt><dd><?= e((string) $p->getTelephone()) ?></dd><dt>Email</dt><dd><?= e($p->getEmail()) ?></dd><dt>Asked on</dt><dd><?= ad_day($p->getCreatedAt()) ?></dd><?php if ($p->getDescription()): ?><dt>About</dt><dd><?= nl2br(e($p->getDescription())) ?></dd><?php endif; ?></dl>
+    <form method="post" action="<?= ad_url('admin_pro_decision') ?>"><?= csrf_field() ?><input type="hidden" name="id" value="<?= $p->getId() ?>"><button class="btn btn-go" name="decision" value="valider">Approve</button><button class="btn btn-no" name="decision" value="refuser" data-confirm="Decline <?= e($p->getUsername()) ?>? The request and the account are deleted.">Decline</button></form>
+  </section><?php endforeach; ?></div>
+<?php else: ?><p class="note">No request is waiting. New ones appear here.</p><?php endif; ?>
+<section class="box"><h2>Approved professionals</h2>
+  <?php ad_filter('admin_pros', ['q' => ['Name or city', null], 'spec' => ['All specialties', $specs]], $total, 'professional', 'professionals'); ?>
+  <?php if (!$list): ad_empty('No professional matches'); else: ?>
+  <div class="tw"><table><thead><tr><th>Professional</th><th>Specialty</th><th>City</th><th>Number</th><th>Appointments</th><th>State</th><th>Actions</th></tr></thead><tbody>
+  <?php foreach ($list as $r): ?><tr>
+    <td><span class="person"><img src="<?= e(avatar_url($r['photo'])) ?>" alt=""><span><strong><?= e($r['username']) ?></strong><small><?= e((string) $r['telephone']) ?></small></span></span></td>
+    <td><?= e(speciality_label($r['specialite'])) ?></td><td><?= e((string) $r['ville']) ?></td><td><?= e((string) $r['numero_ordre']) ?></td>
+    <td class="num"><?= (int) $r['rdv'] ?><?php if ((int) $r['coming']): ?><small><?= (int) $r['coming'] ?> confirmed ahead</small><?php endif; ?></td>
+    <td><?= $r['actif'] ? ad_tag('Listed', 'ok') : ad_tag('Blocked', 'off') ?></td>
+    <td class="acts"><?= ad_edit('admin_user_edit', ['id' => $r['id']], $r['username']) ?><?= ad_do('admin_user_toggle', (int) $r['id'], $r['actif'] ? 'Block' : 'Unblock', ['about' => $r['username'], 'fields' => ['from' => 'pros']] + ($r['actif'] ? ['confirm' => $r['username'] . ' will not be able to log in and leaves the public list. Appointments already made are kept.'] : [])) ?></td>
+  </tr><?php endforeach; ?></tbody></table></div><?php ad_pager($page, $pages); endif; ?>
+</section>
+<?php ad_close(); ?>

@@ -1,37 +1,54 @@
-<?php $pageTitle = 'Mon profil'; $currentPage = 'profile'; ?>
+<?php
+$pageTitle = 'My profile';
+$currentPage = 'profile';
+$homeLook = true;
+$place = 'home';
+
+// readable date, e.g. "16 Dec 2026, 21:12"
+function profile_date(?string $value, bool $withTime = true): string
+{
+    if ($value === null || $value === '') {
+        return 'Not filled in';
+    }
+    $time = strtotime($value);
+    if ($time === false) {
+        return $value;
+    }
+    return date($withTime ? 'j M Y, H:i' : 'j M Y', $time);
+}
+
+$description = $user->getDescription();
+if ($description === null || trim($description) === '') {
+    $description = 'You have not introduced yourself yet.';
+}
+
+$facts = [['Email', $user->getEmail()], ['Member since', profile_date($user->getCreatedAt(), false)], ['Last login', profile_date($user->getDerniereConnexion())]];
+if ($user->isPro()) {
+    $facts[] = ['Specialty', speciality_label($user->getSpecialite())];
+    $facts[] = ['City', (string) $user->getVille()];
+    $facts[] = ['Phone', (string) $user->getTelephone()];
+    $facts[] = ['Hours', substr((string) $user->getHoraireDebut(), 0, 5) . ' to ' . substr((string) $user->getHoraireFin(), 0, 5)];
+}
+?>
 <!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once FRONT_INC . 'head.php'; ?></head>
-<body id="top" class="">
-<?php require_once FRONT_INC . 'spinner.php'; require_once FRONT_INC . 'navbar.php'; ?>
-<main class="page narrow-lg">
+<html lang="en">
+<head><?php include_once FRONT_INC . 'head.php'; ?></head>
+<body id="top" class="acct pl pl-home">
+<?php include_once FRONT_INC . 'public_nav.php'; ?>
+<main class="hm" id="main">
   <?php render_flashes(); ?>
-  <div class="panel">
-    <div class="welcome">
-      <img class="avatar lg" src="<?= e(avatar_url($user->getPhoto())) ?>" alt="">
-      <div><h1><?= e($user->getUsername()) ?></h1><span class="badge badge-<?= e($user->getRole()) ?>"><?= e(role_label($user->getRole())) ?></span></div>
-    </div>
-    <table class="info">
-      <tr><th>E-mail</th><td><?= e($user->getEmail()) ?></td></tr>
-      <tr><th>Membre depuis</th><td><?= e($user->getCreatedAt()) ?></td></tr>
-      <tr><th>Dernière connexion</th><td><?= e($user->getDerniereConnexion() ?? '—') ?></td></tr>
-      <?php if ($user->isPro()): ?>
-        <tr><th>Spécialité</th><td><?= e($user->getSpecialite()) ?></td></tr>
-        <tr><th>Ville</th><td><?= e($user->getVille()) ?></td></tr>
-        <tr><th>Téléphone</th><td><?= e($user->getTelephone()) ?></td></tr>
-        <tr><th>Horaires</th><td><?= e(substr((string) $user->getHoraireDebut(), 0, 5)) ?> – <?= e(substr((string) $user->getHoraireFin(), 0, 5)) ?></td></tr>
-        <tr><th>Présentation</th><td><?= nl2br(e($user->getDescription() ?? '—')) ?></td></tr>
-      <?php endif; ?>
-    </table>
-    <a class="btn btn-primary" href="index.php?action=profile_edit">Modifier mon profil</a>
-  </div>
-  <div class="panel">
-    <h2>Historique de mes connexions</h2>
-    <?php if (!$history): ?><p class="hint">Aucune connexion enregistrée.</p><?php else: ?>
-      <ul class="plain"><?php foreach ($history as $h): ?><li><?= e($h['created_at']) ?> <small>· IP <?= e($h['ip']) ?></small></li><?php endforeach; ?></ul>
-    <?php endif; ?>
-  </div>
+  <article class="hm-card">
+    <div class="hm-card-top"><span>KHOTWA</span><span><?= e(role_label($user->getRole())) ?></span></div>
+    <img src="<?= e(avatar_url($user->getPhoto())) ?>" alt="My photo">
+    <div><h1><?= e($user->getUsername()) ?></h1>
+      <dl><?php foreach ($facts as $f): ?><div><dt><?= e($f[0]) ?></dt><dd><?= e($f[1] !== '' ? $f[1] : 'Not filled in') ?></dd></div><?php endforeach; ?></dl></div>
+    <?php if ($user->isPro()): ?><p class="hm-about"><?= nl2br(e($description)) ?></p><?php endif; ?>
+  </article>
+  <div class="or-acts hm-after"><a class="btn btn-primary" href="index.php?action=profile_edit">Edit my profile</a><a class="or-link" href="index.php?action=dashboard">Go to my space</a></div>
+  <?php require __DIR__ . '/_logins.php'; ?>
 </main>
-<?php require_once FRONT_INC . 'footer.php'; require_once FRONT_INC . 'scripts.php'; ?>
+<?php include_once FRONT_INC . 'public_footer.php'; include_once FRONT_INC . 'scripts.php'; ?>
+<script src="js/home-template.js?v=58"></script>
+<script src="<?= so_asset('js/khotwa-orientation.js') ?>"></script>
 </body>
 </html>

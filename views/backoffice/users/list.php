@@ -1,82 +1,26 @@
-<?php $pageTitle = 'Utilisateurs'; $currentPage = 'users'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once BACK_INC . 'head.php'; ?></head>
-<body>
-<?php require_once BACK_INC . 'sidebar.php'; ?>
-<?php
-$sortLink = function (string $col, string $label) use ($f): string {
-    $dir = ($f['sort'] === $col && $f['dir'] === 'ASC') ? 'desc' : 'asc';
-    $arrow = $f['sort'] === $col ? ($f['dir'] === 'ASC' ? ' ▲' : ' ▼') : '';
-    return '<a href="' . qs(['sort' => $col, 'dir' => $dir, 'page' => 1]) . '">' . e($label) . $arrow . '</a>';
-};
-?>
-<div class="card panel">
-  <form class="filters" method="get" action="index.php">
-    <input type="hidden" name="action" value="admin_users">
-    <input type="search" name="q" value="<?= e($f['q']) ?>" placeholder="Rechercher un pseudo ou un e-mail…">
-    <select name="role"><option value="">Tous les rôles</option>
-      <?php foreach (['user', 'professional', 'admin'] as $r): ?><option value="<?= $r ?>" <?= $f['role'] === $r ? 'selected' : '' ?>><?= e(role_label($r)) ?></option><?php endforeach; ?></select>
-    <select name="etat"><option value="">Tous les états</option>
-      <option value="actif" <?= $f['etat'] === 'actif' ? 'selected' : '' ?>>Actifs</option>
-      <option value="bloque" <?= $f['etat'] === 'bloque' ? 'selected' : '' ?>>Bloqués</option>
-      <option value="attente" <?= $f['etat'] === 'attente' ? 'selected' : '' ?>>Pros en attente</option></select>
-    <button class="btn btn-primary" type="submit">Filtrer</button>
-    <a class="btn btn-ghost" href="index.php?action=admin_users">Réinitialiser</a>
-    <span class="spacer"></span>
-    <a class="btn btn-ghost" href="<?= qs(['action' => 'admin_export']) ?>">⬇ Export CSV</a>
-    <a class="btn btn-primary" href="index.php?action=admin_user_create">+ Ajouter</a>
-  </form>
-  <p class="hint"><?= (int) $total ?> résultat(s)</p>
-  <div class="table-wrap tbl-wrap"><table class="tbl">
-    <thead><tr><th><?= $sortLink('id', 'ID') ?></th><th><?= $sortLink('username', 'Pseudo') ?></th><th><?= $sortLink('email', 'E-mail') ?></th>
-      <th><?= $sortLink('role', 'Rôle') ?></th><th>État</th><th><?= $sortLink('derniere_connexion', 'Dernière connexion') ?></th><th><?= $sortLink('created_at', 'Inscrit le') ?></th><th>Actions</th></tr></thead>
-    <tbody>
-    <?php if (!$users): ?><tr><td colspan="8" class="empty">Aucun utilisateur ne correspond.</td></tr><?php endif; ?>
-    <?php foreach ($users as $u): $self = $u->getId() === (int) $_SESSION['user_id']; ?>
-      <tr>
-        <td><?= $u->getId() ?></td>
-        <td><img class="avatar sm" src="<?= e(avatar_url($u->getPhoto())) ?>" alt=""> <?= e($u->getUsername()) ?><?= $self ? ' <small>(toi)</small>' : '' ?></td>
-        <td><?= e($u->getEmail()) ?></td>
-        <td>
-          <?php if ($self): ?><span class="badge badge-admin">Administrateur</span><?php else: ?>
-          <form method="post" action="index.php?action=admin_user_role" class="inline">
-            <?= csrf_field() ?><input type="hidden" name="id" value="<?= $u->getId() ?>">
-            <select name="role" data-autosubmit><?php foreach (['user', 'professional', 'admin'] as $r): ?>
-              <option value="<?= $r ?>" <?= $u->getRole() === $r ? 'selected' : '' ?>><?= e(role_label($r)) ?></option><?php endforeach; ?></select>
-          </form><?php endif; ?>
-        </td>
-        <td><?php if (!$u->getActif()): ?><span class="badge badge-off">Bloqué</span>
-            <?php elseif ($u->isPro() && !$u->getValide()): ?><span class="badge badge-wait">En attente</span>
-            <?php else: ?><span class="badge badge-on">Actif</span><?php endif; ?></td>
-        <td><?= e($u->getDerniereConnexion() ?? '—') ?></td>
-        <td><?= e(substr($u->getCreatedAt(), 0, 10)) ?></td>
-        <td class="actions">
-          <a class="btn btn-sm" href="index.php?action=admin_user_edit&amp;id=<?= $u->getId() ?>">Modifier</a>
-          <?php if (!$self): ?>
-          <form method="post" action="index.php?action=admin_user_toggle" class="inline">
-            <?= csrf_field() ?><input type="hidden" name="id" value="<?= $u->getId() ?>">
-            <input type="hidden" name="q" value="<?= e($f['q']) ?>"><input type="hidden" name="role_f" value="<?= e($f['role']) ?>">
-            <input type="hidden" name="etat" value="<?= e($f['etat']) ?>"><input type="hidden" name="page" value="<?= (int) $f['page'] ?>">
-            <button class="btn btn-sm" type="submit"><?= $u->getActif() ? 'Bloquer' : 'Débloquer' ?></button>
-          </form>
-          <form method="post" action="index.php?action=admin_user_delete" class="inline" data-confirm="Supprimer définitivement <?= e($u->getUsername()) ?> ?">
-            <?= csrf_field() ?><input type="hidden" name="id" value="<?= $u->getId() ?>">
-            <button class="btn btn-sm btn-danger" type="submit">Supprimer</button>
-          </form>
-          <?php endif; ?>
-        </td>
-      </tr>
-    <?php endforeach; ?>
-    </tbody></table></div>
-  <?php if ($pages > 1): ?>
-  <div class="pager">
-    <?php if ($f['page'] > 1): ?><a href="<?= qs(['page' => $f['page'] - 1]) ?>">← Précédent</a><?php endif; ?>
-    <span>Page <?= (int) $f['page'] ?> / <?= (int) $pages ?></span>
-    <?php if ($f['page'] < $pages): ?><a href="<?= qs(['page' => $f['page'] + 1]) ?>">Suivant →</a><?php endif; ?>
-  </div>
-  <?php endif; ?>
-</div>
-<?php require_once BACK_INC . 'footer.php'; require_once BACK_INC . 'scripts.php'; ?>
-</body>
-</html>
+<?php /* Attend : $users (UserModel[]), $total, $pages, $f */
+ad_open('Accounts', 'Members, professionals and administrators: who can log in, and with which role.', [['Export as CSV', qs(['action' => 'admin_export'])], ['Add an account', ad_url('admin_user_create'), 'go']]);
+$roles = ['user' => 'Member', 'professional' => 'Professional', 'admin' => 'Administrator'];
+$sort = static function (string $col, string $label) use ($f): string {
+    $on = $f['sort'] === $col; $up = $on && $f['dir'] === 'ASC';
+    return '<a href="' . qs(['sort' => $col, 'dir' => $up ? 'desc' : 'asc', 'page' => 1]) . '"' . ($on ? ' aria-sort="' . ($up ? 'ascending' : 'descending') . '"' : '') . '>' . e($label) . ($on ? ($up ? ' ▲' : ' ▼') : '') . '</a>';
+}; ?>
+<section class="box">
+  <?php ad_filter('admin_users', ['q' => ['Username or email', null], 'role' => ['All roles', $roles], 'etat' => ['All states', ['actif' => 'Active', 'bloque' => 'Blocked', 'attente' => 'Waiting for approval']]], (int) $total, 'account', 'accounts'); ?>
+  <?php if (!$users): ad_empty('No account matches', 'Try another word, or clear the filters.'); else: ?>
+  <div class="tw"><table><thead><tr><th><?= $sort('username', 'Username') ?></th><th><?= $sort('email', 'Email') ?></th><th>Role</th><th>State</th><th><?= $sort('derniere_connexion', 'Last login') ?></th><th><?= $sort('created_at', 'Joined') ?></th><th>Actions</th></tr></thead><tbody>
+  <?php foreach ($users as $u): $id = $u->getId(); $self = $id === (int) $_SESSION['user_id']; $name = $u->getUsername(); ?>
+    <tr>
+      <td><span class="person"><img src="<?= e(avatar_url($u->getPhoto())) ?>" alt=""><span><strong><?= e($name) ?></strong><?php if ($self): ?><small>you</small><?php endif; ?></span></span></td>
+      <td><?= e($u->getEmail()) ?></td>
+      <td><?php if ($self): ?>Administrator<?php else: ?><form method="post" action="<?= ad_url('admin_user_role') ?>"><?= csrf_field() ?><input type="hidden" name="id" value="<?= $id ?>"><label class="sr" for="r<?= $id ?>">Role of <?= e($name) ?></label><select id="r<?= $id ?>" name="role" data-ask="Give <?= e($name) ?> the role “%s”?"><?= ad_options($roles, $u->getRole()) ?></select></form><?php endif; ?></td>
+      <td><?= !$u->getActif() ? ad_tag('Blocked', 'off') : ($u->isPro() && !$u->getValide() ? ad_tag('Waiting', 'wait') : ad_tag('Active', 'ok')) ?></td>
+      <td class="nw"><?= $u->getDerniereConnexion() ? ad_day($u->getDerniereConnexion()) : '<span class="none">never</span>' ?></td>
+      <td class="nw"><?= ad_day($u->getCreatedAt()) ?></td>
+      <td class="acts"><?= ad_edit('admin_user_edit', ['id' => $id], $name) ?><?php if (!$self): ?>
+        <?= ad_do('admin_user_toggle', $id, $u->getActif() ? 'Block' : 'Unblock', ['about' => $name, 'fields' => ['q' => $f['q'], 'role_f' => $f['role'], 'etat' => $f['etat'], 'page' => $f['page']]] + ($u->getActif() ? ['confirm' => $name . ' will not be able to log in. You can unblock the account later.'] : [])) ?>
+        <?= ad_do('admin_user_delete', $id, 'Delete', ['about' => $name, 'danger' => true, 'confirm' => 'Delete the account of ' . $name . ' and everything linked to it? This cannot be undone.']) ?><?php endif; ?></td>
+    </tr>
+  <?php endforeach; ?></tbody></table></div><?php ad_pager((int) $f['page'], (int) $pages); endif; ?>
+</section>
+<?php ad_close(); ?>
