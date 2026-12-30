@@ -1,36 +1,40 @@
-<?php $pageTitle = 'Mes événements organisés'; $currentPage = 'events'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once FRONT_INC . 'head.php'; ?></head>
-<body id="top" class="">
-<?php require_once FRONT_INC . 'spinner.php'; require_once FRONT_INC . 'navbar.php'; ?>
-<main class="page">
-  <?php render_flashes(); ?>
-  <h1>Mes événements organisés</h1>
-  <p><a class="btn btn-primary" href="index.php?action=event_create">+ Nouvel événement</a></p>
-  <?php if (!$events): ?><div class="panel center">Tu n'as encore organisé aucun événement.</div><?php endif; ?>
-  <?php foreach ($events as $e): $st = EventController::state($e); ?>
-    <div class="panel">
-      <span class="badge ev-<?= e($st) ?>"><?= e(event_state_label($st)) ?></span>
-      <h2><a href="index.php?action=event&amp;id=<?= $e->getId() ?>"><?= e($e->getTitre()) ?></a></h2>
-      <p class="hint"><?= e(fmt_date($e->getDateEvent())) ?> · <?= e(substr($e->getHeure(), 0, 5)) ?> · <?= e($e->getLieu()) ?> · <?= e($e->getCampaignTitre()) ?></p>
-      <?php $pct = $e->getCapacite() > 0 ? (int) round($e->getNbInscrits() / $e->getCapacite() * 100) : 0; ?>
-      <div class="meter"><i style="width:<?= min(100, $pct) ?>%"></i></div>
-      <p class="hint"><?= $e->getNbInscrits() ?> / <?= $e->getCapacite() ?> inscrit(s) (<?= $pct ?> %)</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <?php if ($e->getStatut() === 'publie'): ?><a class="btn btn-sm" href="index.php?action=event_edit&amp;id=<?= $e->getId() ?>">Modifier</a><?php endif; ?>
-        <a class="btn btn-sm" href="index.php?action=event_registrants&amp;id=<?= $e->getId() ?>">Inscrits</a>
-        <a class="btn btn-sm" href="index.php?action=event_export&amp;id=<?= $e->getId() ?>">⬇ CSV</a>
-        <?php if ($e->getStatut() === 'publie'): ?>
-        <form method="post" action="index.php?action=event_cancel" data-confirm="Annuler cet événement ? Les inscrits seront prévenus.">
-          <?= csrf_field() ?><input type="hidden" name="id" value="<?= $e->getId() ?>">
-          <button class="btn btn-sm btn-danger" type="submit">Annuler l'événement</button>
-        </form>
+<?php
+$pageTitle = 'Events I organise';
+$comTab = 'organise';
+require __DIR__ . '/_top.php';
+?>
+<section class="st-head is-row">
+  <div><h1>Events I organise</h1><p class="mn-lead">Create events inside a campaign, follow registrations and export the list.</p></div>
+  <div class="or-acts">
+    <a class="btn btn-primary" href="index.php?action=event_create">New event</a>
+    <a class="or-link" href="index.php?action=manage_campaigns">Manage campaigns</a>
+  </div>
+</section>
+<?php if (!$events): ?>
+  <div class="st-none"><h2>No event yet</h2><p>Your first event can be a small workshop or an online talk.</p><a class="btn btn-primary" href="index.php?action=event_create">Create an event</a></div>
+<?php endif; ?>
+<div class="com-rows">
+  <?php foreach ($events as $e): $st = EventController::state($e); $pct = $e->getCapacite() > 0 ? min(100, (int) round($e->getNbInscrits() / $e->getCapacite() * 100)) : 0; ?>
+    <article class="com-row is-<?= e($st) ?>">
+      <div class="st-stub" aria-hidden="true"><span><?= e(date('M', strtotime($e->getDateEvent()))) ?></span><strong><?= e(date('j', strtotime($e->getDateEvent()))) ?></strong></div>
+      <div class="com-row-main">
+        <div class="com-event-tags"><span class="com-state is-<?= e($st) ?>"><?= e(event_state_label($st)) ?></span><span class="com-format<?= $e->isOnline() ? ' is-online' : '' ?>"><?= $e->isOnline() ? 'Online' : 'In person' ?></span></div>
+        <h2><a href="index.php?action=event&amp;id=<?= $e->getId() ?>"><?= e($e->getTitre()) ?></a></h2>
+        <p class="com-meta"><?= e(substr($e->getHeure(), 0, 5)) ?>, <?= e(com_place($e)) ?>, <?= e($e->getCampaignTitre()) ?></p>
+        <div class="com-spots"><div class="com-meter" aria-hidden="true"><i style="width:<?= $pct ?>%"></i></div><span><?= $e->getNbInscrits() ?> / <?= $e->getCapacite() ?> registered</span></div>
+      </div>
+      <div class="com-row-actions">
+        <?php if ($e->getStatut() === 'publie'): ?><a class="or-link" href="index.php?action=event_edit&amp;id=<?= $e->getId() ?>">Edit</a><?php endif; ?>
+        <a class="or-link" href="index.php?action=event_registrants&amp;id=<?= $e->getId() ?>">Registrants</a>
+        <a class="or-link" href="index.php?action=event_export&amp;id=<?= $e->getId() ?>">Export CSV</a>
+        <?php if ($e->getStatut() === 'publie' && $st !== 'passe'): ?>
+          <form method="post" action="index.php?action=event_cancel" data-confirm="Cancel this event? Members who registered will see it as cancelled.">
+            <?= csrf_field() ?><input type="hidden" name="id" value="<?= $e->getId() ?>">
+            <button class="or-link" type="submit">Cancel the event</button>
+          </form>
         <?php endif; ?>
       </div>
-    </div>
+    </article>
   <?php endforeach; ?>
-</main>
-<?php require_once FRONT_INC . 'footer.php'; require_once FRONT_INC . 'scripts.php'; ?>
-</body>
-</html>
+</div>
+<?php require __DIR__ . '/_bottom.php'; ?>

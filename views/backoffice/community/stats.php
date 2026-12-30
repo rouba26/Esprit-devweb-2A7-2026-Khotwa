@@ -1,30 +1,9 @@
-<?php $pageTitle = 'Statistiques · Awareness & Community'; $currentPage = 'stats'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once BACK_INC . 'head.php'; ?></head>
-<body>
-<?php require_once BACK_INC . 'sidebar.php'; ?>
-<?php $maxM = max(1, max($stats['months'])); ?>
-<div class="stats-grid">
-  <div class="stat-card stat"><div class="label">Campagnes</div><div class="value"><?= (int) $stats['campaigns'] ?></div></div>
-  <div class="stat-card stat"><div class="label">En cours</div><div class="value green"><?= (int) $stats['en_cours'] ?></div></div>
-  <div class="stat-card stat"><div class="label">Événements publiés</div><div class="value accent"><?= (int) $stats['events'] ?></div></div>
-  <div class="stat-card stat"><div class="label">Annulés</div><div class="value red"><?= (int) $stats['annules'] ?></div></div>
-  <div class="stat-card stat"><div class="label">Inscriptions</div><div class="value"><?= (int) $stats['inscrits'] ?></div></div>
-  <div class="stat-card stat"><div class="label">Taux de remplissage</div><div class="value gold"><?= (int) $stats['fill'] ?> %</div></div>
+<?php /* Attend : $stats */
+ad_open('Awareness & Community', 'Campaigns, events and how many people take part.');
+ad_nums([['Campaigns', (int) $stats['campaigns'], ad_url('admin_campaigns'), (int) $stats['en_cours'] . ' ongoing'], ['Published events', (int) $stats['events'], ad_url('admin_events', ['statut' => 'publie']), (int) $stats['online'] . ' online'], ['Cancelled events', (int) $stats['annules'], ad_url('admin_events', ['statut' => 'annule'])], ['Registrations', (int) $stats['inscrits']], ['Places taken', (int) $stats['fill'] . '%'], ['Campaign supporters', (int) $stats['supports']]]); ?>
+<div class="two">
+  <section class="box"><h2>Events, last 6 months</h2><?php ad_cols(ad_months($stats['months']), 'events'); ?></section>
+  <section class="box"><h2>Fullest events</h2><?php if (!$stats['top']): ?><p class="hint">No event yet.</p><?php else: ad_bars(array_map(static fn($t) => [$t['titre'], (int) $t['taux'], (int) $t['nb_inscrits'] . ' of ' . (int) $t['capacite']], $stats['top']), 100); endif; ?></section>
 </div>
-<div class="two-col">
-  <div class="card panel"><h2>Événements par mois · 6 derniers mois</h2>
-    <div class="bars"><?php foreach ($stats['months'] as $m => $c): ?>
-      <div class="bar"><span class="num"><?= $c ?></span><i style="height:<?= round($c / $maxM * 100) ?>%"></i><span class="lbl"><?= e(substr($m, 5)) ?>/<?= e(substr($m, 2, 2)) ?></span></div>
-    <?php endforeach; ?></div></div>
-  <div class="card panel"><h2>Top 5 · taux de remplissage</h2>
-    <?php if (!$stats['top']): ?><p class="hint">Aucun événement.</p><?php endif; ?>
-    <table class="tbl"><?php foreach ($stats['top'] as $t): ?>
-      <tr><td><?= e($t['titre']) ?></td><td><?= (int) $t['nb_inscrits'] ?> / <?= (int) $t['capacite'] ?></td><td><b><?= (int) $t['taux'] ?> %</b></td></tr>
-    <?php endforeach; ?></table></div>
-</div>
-<p class="hint">Statistiques agrégées : seuls des pseudos apparaissent dans les listes d'inscrits.</p>
-<?php require_once BACK_INC . 'footer.php'; require_once BACK_INC . 'scripts.php'; ?>
-</body>
-</html>
+<section class="box"><h2>Support for each campaign</h2><?php if (!$stats['campaignSupports']): ?><p class="hint">No campaign yet.</p><?php else: ad_bars(array_map(static fn($c) => [$c['titre'], min(100, $c['n'] / max(1, (int) $c['support_goal']) * 100), (int) $c['n'] . ' of ' . (int) $c['support_goal']], $stats['campaignSupports']), 100); endif; ?></section>
+<?php ad_close(); ?>

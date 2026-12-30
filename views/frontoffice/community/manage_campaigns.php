@@ -1,29 +1,27 @@
-<?php $pageTitle = 'Gestion des campagnes'; $currentPage = 'campaigns'; ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head><?php require_once FRONT_INC . 'head.php'; ?></head>
-<body id="top" class="">
-<?php require_once FRONT_INC . 'spinner.php'; require_once FRONT_INC . 'navbar.php'; ?>
-<main class="page">
-  <?php render_flashes(); ?>
-  <h1>Gestion des campagnes</h1>
-  <p>Crée et modifie les campagnes de sensibilisation.</p>
-  <p><a class="btn btn-primary" href="index.php?action=campaign_create">+ Nouvelle campagne</a></p>
-  <?php if (!$campaigns): ?><div class="panel center">Aucune campagne pour le moment.</div><?php endif; ?>
-  <div class="grid-3">
-    <?php foreach ($campaigns as $c): ?>
-      <article class="card ev-card">
-        <?php if ($c->getImage()): ?><img class="campaign-img" src="<?= e(upload_url($c->getImage())) ?>" alt=""><?php endif; ?>
-        <span><span class="badge cp-<?= e($c->getStatut()) ?>"><?= e(campaign_status_label($c->getStatut())) ?></span></span>
-        <h3><a href="index.php?action=campaign&amp;id=<?= $c->getId() ?>"><?= e($c->getTitre()) ?></a></h3>
-        <p class="hint"><?= e(fmt_date($c->getDateDebut())) ?> → <?= e(fmt_date($c->getDateFin())) ?></p>
-        <p><?= e(mb_strimwidth((string) $c->getDescription(), 0, 120, '…')) ?></p>
-        <p class="hint"><?= $c->getNbEvents() ?> événement(s)</p>
-        <p><a class="btn btn-sm" href="index.php?action=campaign_edit&amp;id=<?= $c->getId() ?>">Modifier</a></p>
-      </article>
-    <?php endforeach; ?>
+<?php
+$pageTitle = 'Manage campaigns';
+$comTab = 'organise';
+require __DIR__ . '/_top.php';
+?>
+<section class="st-head is-row">
+  <div><h1>Manage campaigns</h1><p class="mn-lead">Create and edit awareness campaigns. The status follows the dates.</p></div>
+  <div class="or-acts">
+    <a class="btn btn-primary" href="index.php?action=campaign_create">New campaign</a>
+    <a class="or-link" href="index.php?action=organized">Events I organise</a>
   </div>
-</main>
-<?php require_once FRONT_INC . 'footer.php'; require_once FRONT_INC . 'scripts.php'; ?>
-</body>
-</html>
+</section>
+<?php if (!$campaigns): ?><div class="st-none"><h2>No campaign yet</h2><a class="btn btn-primary" href="index.php?action=campaign_create">Create a campaign</a></div><?php endif; ?>
+<div class="com-rows">
+  <?php foreach ($campaigns as $c): ?>
+    <article class="com-row">
+      <div class="com-row-main">
+        <span class="com-state is-<?= e($c->getStatut()) ?>"><?= e(campaign_status_label($c->getStatut())) ?></span>
+        <h2><a href="index.php?action=campaign&amp;id=<?= $c->getId() ?>"><?= e($c->getTitre()) ?></a></h2>
+        <p class="com-meta"><?= e(fmt_date($c->getDateDebut())) ?> to <?= e(fmt_date($c->getDateFin())) ?>, <?= $c->getNbEvents() ?> event<?= $c->getNbEvents() === 1 ? '' : 's' ?></p>
+        <div class="com-spots"><div class="com-meter is-gold" aria-hidden="true"><i style="width:<?= $c->getSupportPercent() ?>%"></i></div><span><?= $c->getNbSupports() ?> / <?= $c->getSupportGoal() ?> supporters</span></div>
+      </div>
+      <div class="com-row-actions"><a class="or-link" href="index.php?action=campaign_edit&amp;id=<?= $c->getId() ?>">Edit</a><a class="or-link" href="index.php?action=event_create&amp;campaign=<?= $c->getId() ?>">Add an event</a></div>
+    </article>
+  <?php endforeach; ?>
+</div>
+<?php require __DIR__ . '/_bottom.php'; ?>
